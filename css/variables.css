@@ -50,8 +50,14 @@
     --font-size-title: 48px;
     --font-size-display: 64px;
     --font-size-section: 140px;
+    /* line height */
+    --line-height-tight: 1;
+    --line-height-title: 1;
+    --line-height-subtitle: 1.2;
+    --line-height-body: 1.4;
     /* spacing */
     --space-3xs: 8px;
+    --space-compact: 16px;
     --space-2xs: 20px;
     --space-xs: 24px;
     --space-s: 32px;
