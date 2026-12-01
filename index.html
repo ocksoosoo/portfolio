@@ -10,8 +10,11 @@
 <body>
     <header>
         <nav class="container">
-            <ul>
-                <li><a href="#hero" class="is-active">HOME</a></li>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+                <span>HOME</span>
+            </button>
+            <ul id="primary-menu">
+                <li><a href="#hero" class="is-active" aria-current="location">HOME</a></li>
                 <li><a href="#profile">PROFILE</a></li>
                 <li><a href="#works">WORKS</a></li>
                 <li><a href="#lab">LAB</a></li>
@@ -290,7 +293,7 @@
             <div class="container">
                 <div class="lab__header">
                     <h2 class="heading">Lab</h2>
-                    <a href="#lab">
+                    <a class="lab__entry" href="#lab" aria-label="Lab">
                         <svg class="lab__entry-link" xmlns="http://www.w3.org/2000/svg" width="74" height="74" viewBox="0 0 82 82" fill="none">
                             <path d="M17.0833 6.8335H54.6666C57.385 6.8335 59.9922 7.9134 61.9144 9.83565C63.8367 11.7579 64.9166 14.365 64.9166 17.0835V64.9168C64.9166 65.823 64.5566 66.692 63.9159 67.3328C63.2751 67.9735 62.4061 68.3335 61.4999 68.3335H51.2499" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FCFCFC"/>
                             <path d="M40.9999 41.0002V47.8335M17.0833 6.8335L43.0089 12.02C45.3323 12.4844 47.423 13.7393 48.9254 15.5713C50.4279 17.4032 51.2493 19.6991 51.2499 22.0684V70.9985C51.2496 71.5038 51.1372 72.0027 50.9209 72.4594C50.7045 72.916 50.3896 73.319 49.9987 73.6392C49.6079 73.9595 49.1509 74.189 48.6606 74.3114C48.1704 74.4338 47.6591 74.4459 47.1636 74.3468L22.5773 69.4337C21.0276 69.1239 19.6332 68.2866 18.6315 67.0644C17.6298 65.8421 17.0826 64.3105 17.0833 62.7302V6.8335Z" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FCFCFC"/>
@@ -304,37 +307,37 @@
                             <a class="lab__item-link" href="#">
                                 <span class="lab__name">lab Name</span>
                                 <span class="lab__skill">skills name</span>
+                                <div class="lab__preview">
+                                    <!-- 추후 img 추가 -->
+                                </div>
                             </a>
-                            <div class="lab__preview"">
-                                <!-- 추후 img 추가 -->
-                            </div>
                         </li>
                         <li class="lab__item">
                             <a class="lab__item-link" href="#">
                                 <span class="lab__name">lab Namelab Namelab Namelab Namelab Name</span>
                                 <span class="lab__skill">skills name</span>
+                                <div class="lab__preview">
+                                    <!-- 추후 img 추가 -->
+                                </div>
                             </a>
-                            <div class="lab__preview"">
-                                <!-- 추후 img 추가 -->
-                            </div>
                         </li>
                         <li class="lab__item">
                             <a class="lab__item-link" href="#">
                                 <span class="lab__name">lab Name</span>
                                 <span class="lab__skill">skills name</span>
+                                <div class="lab__preview">
+                                    <!-- 추후 img 추가 -->
+                                </div>
                             </a>
-                            <div class="lab__preview"">
-                                <!-- 추후 img 추가 -->
-                            </div>
                         </li>
                         <li class="lab__item">
                             <a class="lab__item-link" href="#">
                                 <span class="lab__name">lab Name</span>
                                 <span class="lab__skill">skills name</span>
+                                <div class="lab__preview">
+                                    <!-- 추후 img 추가 -->
+                                </div>
                             </a>
-                            <div class="lab__preview"">
-                                <!-- 추후 img 추가 -->
-                            </div>
                         </li>
                     </ol>
                 </div>
@@ -391,10 +394,10 @@
                 </li>
                </ul>
             </div>
-    
             <p>PORTFOLIO</p>
-
         </div> <!--.container-->
+
+
     </footer>
 </body>
 </html>

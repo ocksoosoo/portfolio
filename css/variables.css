@@ -83,6 +83,8 @@
     /* layout */
     --container-max-width: 1312px;
     --container-margin: 64px;
+    --container--margin-tablet: 48px;
+    --container--margin-mobile: 32px;
     /* height */
     --header-height: 100px;
     --section-min-height: calc(100dvh - var(--header-height));
