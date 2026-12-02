@@ -149,7 +149,7 @@ nav > ul > li > a.is-active::after {
 .hero__keyword {
   position: absolute;
   font-family: var(--font-display);
-  font-size: var(--font-size-emphasis);
+  font-size: clamp(16px, 1.67vw, 24px);
   padding: var(--space-compact);
 }
 
@@ -211,7 +211,6 @@ nav > ul > li > a.is-active::after {
   display: flex;
   gap: var(--space-3xl);
   justify-content: space-between;
-  align-items: stretch;
 }
 
 .intro__image {
@@ -242,7 +241,7 @@ nav > ul > li > a.is-active::after {
 }
 
 .intro__contents > h3 {
-  font-size: clamp(20px, 4vw, 64px);
+  font-size: clamp(24px, 4.44vw, 64px);
   font-weight: var(--font-weight-bold);
 }
 
@@ -275,7 +274,7 @@ nav > ul > li > a.is-active::after {
 }
 
 .profile__group > ul > li > :is(time, p) {
-  font-size: var(--font-size-emphasis);
+  font-size: clamp(20px, 1.67vw, 24px);
 }
 
 .profile__group > ul > li > time {
@@ -298,12 +297,12 @@ nav > ul > li > a.is-active::after {
 }
 
 .profile__group > dl > dt {
-  font-size: var(--font-size-emphasis);
+  font-size: clamp(20px, 1.67vw, 24px);
   font-weight: var(--font-weight-medium);
 }
 
 .profile__group > dl > dd {
-  font-size: var(--font-size-emphasis);
+  font-size: clamp(20px, 1.67vw, 24px);
   font-weight: var(--font-weight-regular);
 }
 
@@ -313,7 +312,7 @@ nav > ul > li > a.is-active::after {
 
 .profile__title {
   font-family: var(--font-en);
-  font-size: var(--font-size-display);
+  font-size: clamp(32px, 4.44vw, 64px);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-en);
   line-height: var(--line-height-title);
@@ -329,7 +328,7 @@ nav > ul > li > a.is-active::after {
 
 .profile__skills h4 {
   font-family: var(--font-en);
-  font-size: var(--font-size-title);
+  font-size: clamp(32px, 4.44vw, 64px);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-en);
 }
@@ -427,7 +426,7 @@ nav > ul > li > a.is-active::after {
 /* 순번 */
 .works__marker::before {
   content: counter(project, decimal-leading-zero);
-  font-size: clamp(96px, 14vw,140px);
+  font-size: clamp(48px, 9vw, 140px);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
   color: var(--color-inactive);
@@ -527,13 +526,13 @@ nav > ul > li > a.is-active::after {
 }
 
 .works__heading > h3 {
-  font-size: var(--font-size-title);
+  font-size: clamp(32px, 3.33vw, 48px);
   font-weight: var(--font-weight-semibold);
   word-break: keep-all;
 }
 
 .works__heading > p {
-  font-size: var(--font-size-emphasis);
+  font-size: clamp(20px, 1.67vw, 24px);
   font-weight: var(--font-weight-regular);
   color: var(--color-inactive);
   letter-spacing: var(--letter-spacing-en);
@@ -563,7 +562,7 @@ nav > ul > li > a.is-active::after {
   background-color: var(--color-background);
   border-radius: 999px;
   border: 2px solid var(--color-text);
-  font-size: var(--font-size-emphasis);
+  font-size: clamp(20px, 1.67vw, 24px);
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
 }
@@ -576,7 +575,7 @@ nav > ul > li > a.is-active::after {
 }
 
 .works__content > p {
-  font-size: var(--font-size-body);
+  font-size: clamp(16px, 1.39vw, 20px);  
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-body);
 }
@@ -592,7 +591,7 @@ nav > ul > li > a.is-active::after {
   display: flex;
   align-items: center;
   gap: var(--space-3xs);
-  font-size: var(--font-size-body);
+  font-size: clamp(16px, 1.39vw, 20px);  
   font-weight: var(--font-weight-medium);
 }
 
@@ -764,7 +763,7 @@ nav > ul > li > a.is-active::after {
     position: relative;
     border-bottom: 4px solid var(--color-text);
     font-family: var(--font-en);
-    font-size: clamp(22px, 7vw, 64px);
+    font-size: clamp(20px, 4.44vw, 64px);
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--letter-spacing-en);
     color: var(--color-text);
@@ -832,7 +831,7 @@ nav > ul > li > a.is-active::after {
 #contact > .container > p {
     margin-top: var(--space-4xl);
     font-family: var(--font-en);
-    font-size: clamp(24px, 16vw, 17cqi);
+    font-size: clamp(24px, 16vw, 240px);
     font-weight: var(--font-weight-black);
     letter-spacing: -0.05em;
     line-height: var(--line-height-tight);
@@ -984,6 +983,11 @@ nav > ul > li > a.is-active::after {
     padding: var(--space-xl) 0;
   }
 
+  .lab__entry > svg {
+    width: 60px;
+    height: 60px;
+  }
+
   .lab__header,
   .lab__showcase {
     margin: 0 var(--container--margin-tablet);
@@ -1018,8 +1022,6 @@ nav > ul > li > a.is-active::after {
 
   .lab__item-link::before {
     order: -2;
-    width: auto;
-    line-height: var(--line-height-tight);
   }
 
   .lab__preview {
@@ -1106,7 +1108,7 @@ nav > ul > li > a.is-active::after {
     justify-content: center;
     gap: var(--space-compact);
     width: 100%;
-    min-height: var(--space-l);
+    min-height: 48px;
     border: 0;
     background: none;
     color: var(--color-text);
@@ -1167,7 +1169,7 @@ nav > ul > li > a.is-active::after {
   }
 
   .hero__keyword {
-    padding: var(--space-compact) var(--space-3xs);
+    padding: var(--space-3xs);
   }
 
   /* Intro */
@@ -1177,7 +1179,7 @@ nav > ul > li > a.is-active::after {
 
   .intro__container {
     flex-direction: column;
-    gap: var(--space-xs);
+    gap: var(--space-s);
   }
 
   .intro__image {
@@ -1203,10 +1205,6 @@ nav > ul > li > a.is-active::after {
   }
 
   /* Skills */
-  .skills__box {
-    padding: var(--space-compact);
-  }
-
   .skills__list > li {
     flex: 0 1 calc((100% - var(--space-xs)) / 2);
   }
@@ -1218,6 +1216,7 @@ nav > ul > li > a.is-active::after {
 
   .works__item {
     flex-direction: column;
+    gap: var(--space-compact);
   }
 
   .works__marker {
@@ -1244,18 +1243,18 @@ nav > ul > li > a.is-active::after {
     margin: 0 var(--container--margin-mobile);
   }
 
+  .lab__entry > svg {
+    width: 48px;
+    height: 48px;
+  }
+
   .lab__list {
     gap: var(--space-3xs);
   }
 
   .lab__item-link {
-    align-items: center;
     gap: var(--space-3xs);
     padding: var(--space-3xs);
-  }
-
-  .lab__name {
-    text-align: center;
   }
 
   .lab__skill {
@@ -1268,8 +1267,17 @@ nav > ul > li > a.is-active::after {
     margin-top: var(--space-xl);
   }
 
+  .contact__email > button {
+    border-bottom: 3px solid var(--color-text);
+  }
+
   .contact__socials {
     gap: var(--space-compact);
     margin-top: var(--space-s);
+  }
+
+  .contact__socials a {
+    width: 48px;
+    height: 48px;
   }
 }
