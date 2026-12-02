@@ -1205,6 +1205,16 @@ nav > ul > li > a.is-active::after {
   }
 
   /* Skills */
+  .skills__grid {
+    height: auto;
+  }
+
+  .skills__title-container {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    margin-bottom: var(--space-2xs);
+  }
+
   .skills__list > li {
     flex: 0 1 calc((100% - var(--space-xs)) / 2);
   }
@@ -1238,9 +1248,24 @@ nav > ul > li > a.is-active::after {
     padding: var(--space-l) 0;
   }
 
-  .lab__header,
+  #lab > .container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lab__header {
+    display: contents;
+  }
+
+  .lab__header > .heading,
   .lab__showcase {
-    margin: 0 var(--container--margin-mobile);
+    margin-inline: var(--container--margin-mobile);
+  }
+
+  .lab__entry {
+    order: 1;
+    align-self: center;
+    margin: var(--space-compact) var(--container--margin-mobile) 0;
   }
 
   .lab__entry > svg {
@@ -1265,6 +1290,8 @@ nav > ul > li > a.is-active::after {
   /* Contact */
   #contact > .container > p {
     margin-top: var(--space-xl);
+    /* 글자 크기에서 %는 부모의 글자 크기를 기준으로 한다. 100vw에서 좌우 여백과 스크롤바 여유를 빼고, 단어 폭에 맞춰 글자 크기를 계산한다. */
+    font-size: clamp(24px, calc((100vw - 2 * var(--container--margin-mobile) - var(--space-compact)) / 5.5), 240px);
   }
 
   .contact__email > button {
@@ -1280,4 +1307,33 @@ nav > ul > li > a.is-active::after {
     width: 48px;
     height: 48px;
   }
+}
+
+/* small mobile */
+@media (320px <= width < 370px) {
+  /* Skills */
+  .skills__box {
+    gap: var(--space-compact);
+  }
+
+  .skills__list {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: var(--space-3xs);
+  }
+
+  .skills__list > li {
+    flex: none;
+  }
+
+  /* Works */
+  .works__container > .heading {
+    white-space: normal;
+  }
+
+  /* Lab */
+  .lab__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
 }
