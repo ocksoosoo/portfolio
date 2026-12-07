@@ -81,6 +81,6 @@
     --container--margin-tablet: 48px;
     --container--margin-mobile: 32px;
     /* height */
-    --header-height: 100px;
+    --header-height: 80px;
     --section-min-height: calc(100dvh - var(--header-height));
 }

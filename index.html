@@ -49,6 +49,8 @@
         </section> <!-- #hero -->
     
         <section id="intro">
+            <!-- 배경으로 확장될 세로선 -->
+            <span class="intro__line" aria-hidden="true"></span>
             <div class="intro__container container">
                 <h2 class="sr-only">Introduction</h2>
                 <div class="intro__image">
@@ -176,7 +178,7 @@
                 <div class="works__list">
                     <span class="works__indicator" aria-hidden="true"></span>
 
-                    <article class="works__item">
+                    <article class="works__item is-active">
                         <span class="works__track" aria-hidden="true"></span>
                         <div class="works__marker">
                             <!-- .works__marker::before = 순번 -->
@@ -195,23 +197,25 @@
                                 <li class="works__tag">Frontend</li>
                             </ul>
                             <p>영화제의 브랜드 정체성을 강화하고 상영작 탐색부터 상영 일정 확인까지 사용자 경험을 개선하는 웹사이트 리뉴얼 프로젝트</p>
-                            <div class="works__actions">
-                                <a href="#" class="works__link works__link--launch">
-                                    <span>Launch</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                        <path d="M18 6L6 18M18 16V6H8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
-                                    </svg>
-                                </a>
-                                <a href="#" class="works__link works__link--more">
-                                    <span>More Detail</span>
-                                    <svg class="works__link--more" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                        <path d="M4 12H20M13 19L20 12L13 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
-                                    </svg>
-                                </a>
-                            </div>
-                            <div class="works__image">
-                                <!-- 추후 img 태그 추가 -->
-                            </div>
+                            <div class="works__folded-wrapper">
+                                <div class="works__actions">
+                                    <a href="#" class="works__link works__link--launch">
+                                        <span>Launch</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M18 6L6 18M18 16V6H8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+                                        </svg>
+                                    </a>
+                                    <a href="#" class="works__link works__link--more">
+                                        <span>More Detail</span>
+                                        <svg class="works__link--more" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M4 12H20M13 19L20 12L13 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                                <div class="works__image">
+                                    <!-- 추후 img 태그 추가 -->
+                                </div>
+                            </div> <!-- .works__folded-wrapper -->
                         </div>
                     </article>
 
@@ -233,22 +237,25 @@
                                 <li class="works__tag">Frontend</li>
                             </ul>
                             <p>분리배출 정보를 탐색하고 가상 실험을 통해 올바른 배출 방법을 학습할 수 있도록 설계한 인터랙티브 웹 서비스</p>
-                            <div class="works__actions">
-                                <a href="#" class="works__link works__link--launch">
-                                    <span>Launch</span>
-                                    <svg class="works__link--launch" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                        <path d="M18 6L6 18M18 16V6H8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
-                                    </svg>
-                                </a>
-                                <a href="#" class="works__link works__link--more">
-                                    <span>More Detail</span>
-                                    <svg class="works__link--more" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                        <path d="M4 12H20M13 19L20 12L13 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
-                                    </svg>
-                                </a>
-                            </div>
-                            <div class="works__image">
-                                <!-- 추후 img 태그 추가 -->
+                            <!-- Project actions and thumbnail collapse together. -->
+                            <div class="works__folded-wrapper">
+                                <div class="works__actions">
+                                    <a href="#" class="works__link works__link--launch">
+                                        <span>Launch</span>
+                                        <svg class="works__link--launch" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M18 6L6 18M18 16V6H8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+                                        </svg>
+                                    </a>
+                                    <a href="#" class="works__link works__link--more">
+                                        <span>More Detail</span>
+                                        <svg class="works__link--more" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M4 12H20M13 19L20 12L13 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                                <div class="works__image">
+                                    <!-- 추후 img 태그 추가 -->
+                                </div>
                             </div>
                         </div>
                     </article>
@@ -269,22 +276,25 @@
                                 <li class="works__tag">Frontend</li>
                             </ul>
                             <p>데스크테리어 소품을 공간별 스타일링 이미지와 함께 탐색하고 취향에 맞는 상품을 구매할 수 있도록 설계한 큐레이션형 커머스 웹사이트</p>
-                            <div class="works__actions">
-                                <a href="#" class="works__link works__link--launch">
-                                    <span>Launch</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                        <path d="M18 6L6 18M18 16V6H8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                                    </svg>
-                                </a>
-                                <a href="#" class="works__link works__link--more">
-                                    <span>More Detail</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                        <path d="M4 12H20M13 19L20 12L13 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                                    </svg>
-                                </a>
-                            </div>
-                            <div class="works__image">
-                                <!-- 추후 img 태그 추가 -->
+                            <!-- Project actions and thumbnail collapse together. -->
+                            <div class="works__folded-wrapper">
+                                <div class="works__actions">
+                                    <a href="#" class="works__link works__link--launch">
+                                        <span>Launch</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M18 6L6 18M18 16V6H8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                                        </svg>
+                                    </a>
+                                    <a href="#" class="works__link works__link--more">
+                                        <span>More Detail</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M4 12H20M13 19L20 12L13 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                                <div class="works__image">
+                                    <!-- 추후 img 태그 추가 -->
+                                </div>
                             </div>
                         </div>
                     </article>
@@ -297,12 +307,34 @@
                 <div class="lab__header">
                     <h2 class="heading">Lab</h2>
                     <a class="lab__entry" href="#" aria-label="Lab">
-                        <svg class="lab__entry-link" xmlns="http://www.w3.org/2000/svg" width="74" height="74" viewBox="0 0 82 82" fill="none">
-                            <path d="M17.0833 6.8335H54.6666C57.385 6.8335 59.9922 7.9134 61.9144 9.83565C63.8367 11.7579 64.9166 14.365 64.9166 17.0835V64.9168C64.9166 65.823 64.5566 66.692 63.9159 67.3328C63.2751 67.9735 62.4061 68.3335 61.4999 68.3335H51.2499" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FCFCFC"/>
-                            <path d="M40.9999 41.0002V47.8335M17.0833 6.8335L43.0089 12.02C45.3323 12.4844 47.423 13.7393 48.9254 15.5713C50.4279 17.4032 51.2493 19.6991 51.2499 22.0684V70.9985C51.2496 71.5038 51.1372 72.0027 50.9209 72.4594C50.7045 72.916 50.3896 73.319 49.9987 73.6392C49.6079 73.9595 49.1509 74.189 48.6606 74.3114C48.1704 74.4338 47.6591 74.4459 47.1636 74.3468L22.5773 69.4337C21.0276 69.1239 19.6332 68.2866 18.6315 67.0644C17.6298 65.8421 17.0826 64.3105 17.0833 62.7302V6.8335Z" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FCFCFC"/>
-                        </svg>
+                        <svg class="lab__entry-link"
+                             width="80" height="80" viewBox="0 0 80 80"
+                             fill="none" xmlns="http://www.w3.org/2000/svg"
+                             aria-hidden="true">
+                        
+                            <!-- 문틀 -->
+                            <path class="door-frame"
+                                  d="M20 63.33V16.67Q20 13.33 23.33 13.33
+                                     H56.67Q60 13.33 60 16.67V63.33"
+                                  stroke="currentColor" stroke-width="6.67"/>
+                        
+                            <!-- 받침대 -->
+                            <rect class="door-base"
+                                  x="10" y="63.33" width="60" height="6.67"
+                                  rx="3.33" fill="currentColor"/>
+                        
+                            <!-- 문짝 및 문고리 -->
+                            <path class="door-panel" fill-rule="evenodd"
+                                  d="M16.67 63.33V16.67
+                                     Q16.67 10 23.33 10H56.67
+                                     Q63.33 10 63.33 16.67V63.33Z
+                                     M50 40
+                                     A3.33 3.33 0 1 0 43.34 40
+                                     A3.33 3.33 0 1 0 50 40Z"
+                                  fill="currentColor"/>
+                        </svg>               
                     </a>
-                </div>
+                 </div>
     
                 <div class="lab__showcase">
                     <ol class="lab__list">
@@ -352,14 +384,16 @@
         <div class="container">
             <h2 class="heading">Contact</h2>
             <div class="contact__email">
-                <button>
-                    ryeohwin9@gmail.com
+                <button type="button">
+                    <!-- 복사할 이메일 주소 -->
+                    <span class="contact__email-address">ryeohwin9@gmail.com</span>
 
                     <span class="contact__tooltip" aria-hidden="true">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                             <path d="M9 9V6.2C9 5.08 9 4.52 9.218 4.092C9.41 3.715 9.715 3.41 10.092 3.218C10.52 3 11.08 3 12.2 3H17.8C18.92 3 19.48 3 19.908 3.218C20.2843 3.40974 20.5903 3.71569 20.782 4.092C21 4.52 21 5.08 21 6.2V11.8C21 12.92 21 13.48 20.782 13.908C20.5903 14.2843 20.2843 14.5903 19.908 14.782C19.48 15 18.92 15 17.803 15H15M9 9H6.2C5.08 9 4.52 9 4.092 9.218C3.71569 9.40974 3.40974 9.71569 3.218 10.092C3 10.52 3 11.08 3 12.2V17.8C3 18.92 3 19.48 3.218 19.908C3.40974 20.2843 3.71569 20.5903 4.092 20.782C4.519 21 5.079 21 6.197 21H11.804C12.921 21 13.48 21 13.908 20.782C14.2843 20.5903 14.5903 20.2843 14.782 19.908C15 19.48 15 18.921 15 17.803V15M9 9H11.8C12.92 9 13.48 9 13.908 9.218C14.2843 9.40974 14.5903 9.71569 14.782 10.092C15 10.519 15 11.079 15 12.197V15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
                         </svg>
-                        Copy Email
+                        <!-- 복사 상태에 따라 바뀌는 툴팁 문구 -->
+                        <span class="contact__tooltip-text">Copy Email</span>
                     </span>
                 </button>
     
@@ -397,7 +431,10 @@
                 </li>
                </ul>
             </div>
-            <p class="contact__workmark">PORTFOLIO</p>
+            <!-- 워드마크가 드러나는 범위를 자르는 래퍼 -->
+            <div class="contact__workmark-mask">
+                <p class="contact__workmark">PORTFOLIO</p>
+            </div>
         </div> <!-- .container -->
 
 
