@@ -737,18 +737,10 @@ nav > ul > li > a.is-active::after {
 
   .lab__item:hover {
     background-color: var(--color-primary);
-    border-bottom-color: var(--color-primary);
   }
 
   .lab__item:hover .lab__preview {
     opacity: 1;
-  }
-}
-
-@media (width >= 1024px) and (hover: hover) {
-  .lab__item:hover {
-    /* 위 행의 4px 하단 구분선을 덮음 */
-    box-shadow: 0 -4px 0 var(--color-primary);
   }
 }
 
