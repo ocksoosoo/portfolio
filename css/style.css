@@ -849,7 +849,7 @@ nav > ul > li > a.is-active::after {
     position: relative;
     border-bottom: 4px solid var(--color-text);
     font-family: var(--font-en);
-    font-size: clamp(var(--font-size-body), 4.44vw, var(--font-size-display));
+    font-size: clamp(var(--font-size-emphasis), 4.44vw, var(--font-size-display));
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--letter-spacing-en);
     color: var(--color-text);
@@ -901,13 +901,9 @@ nav > ul > li > a.is-active::after {
 /* Tooltip */
 .contact__tooltip {
     position: absolute;
-    /* 임시 배치 */
-    right: 5%;
-    bottom: 0;
-    transform: translateY(50%);
+    transform: translate(10% ,30%);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s;
 }
 
 /* Toast */
@@ -935,6 +931,12 @@ nav > ul > li > a.is-active::after {
   .contact__email > button:hover .contact__tooltip {
     opacity: 1;
   }
+}
+
+@media (max-width: 767px), (hover: none), (pointer: coarse) {
+    .contact__tooltip {
+        display: none;
+    }
 }
 
 .contact__socials {

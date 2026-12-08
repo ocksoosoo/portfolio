@@ -9,6 +9,22 @@ const toastContainer = document.querySelector('.toast');
 const toastMessage = document.querySelector('.toast__message');
 
 let isHovered = false;
+// 커서 추적 조건 추가: 768px 이상, 호버 가능 화면, 마우스로 조작 가능한 환경
+const canTrackCursor = window.matchMedia(
+    '(min-width: 768px) and (hover: hover) and (pointer: fine)'
+);
+// 커서의 현재 위치 좌표에 따라 툴팁을 표시하는 mousemove 이벤트 리스너 등록
+mailCopyBtn.addEventListener('mousemove', (e) => {
+    if(canTrackCursor.matches) {
+        const rect = mailCopyBtn.getBoundingClientRect();
+        // x, y 좌표값 구하기
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+    
+        mailTooltip.style.left = `${x}px`
+        mailTooltip.style.top = `${y}px`
+    }
+})
 
 // showToast(): 복사 성공/실패 메시지를 출력하는 토스트 표시
 let toastTimer;
@@ -40,7 +56,7 @@ function copyEmailToClipboard() {
 async function handleEmailCopy() {
     try {
         await copyEmailToClipboard();
-        if(isHovered) {
+        if(isHovered && canTrackCursor.matches) {
             mailTooltipText.textContent = "Copied!";
             mailTooltip.classList.remove('is-failed');
             mailTooltip.classList.add('is-copied');
@@ -48,7 +64,7 @@ async function handleEmailCopy() {
             showToast('is-copied');
         }
     } catch(error) {
-        if(isHovered) {
+        if(isHovered && canTrackCursor.matches) {
             mailTooltipText.textContent = "Copy Failed. Please retry.";
             mailTooltip.classList.remove('is-copied');
             mailTooltip.classList.add('is-failed');
@@ -63,6 +79,9 @@ async function handleEmailCopy() {
 function resetTooltip(){
     mailTooltipText.textContent = "Copy email";
     mailTooltip.classList.remove('is-copied', 'is-failed');
+
+    mailTooltip.style.left = "";
+    mailTooltip.style.top = "";
 }
 
 // initContact(): 초기화 함수
