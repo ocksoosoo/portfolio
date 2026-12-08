@@ -1,6 +1,6 @@
 // contact section
 
-// DOM elements
+// DOM 요소
 const mailCopyBtn = document.querySelector('.contact__email-copy');
 const mailAddress = document.querySelector('.contact__email-address');
 const mailTooltip = document.querySelector('.contact__tooltip');
@@ -8,91 +8,109 @@ const mailTooltipText = document.querySelector('.contact__tooltip-text');
 const toastContainer = document.querySelector('.toast');
 const toastMessage = document.querySelector('.toast__message');
 
+// 상태 변수
 let isHovered = false;
-// 커서 추적 조건 추가: 768px 이상, 호버 가능 화면, 마우스로 조작 가능한 환경
+let toastTimer;
+
+// 커서 추적은 768px 이상에서 호버와 정밀 포인터를 지원할 때 적용
 const canTrackCursor = window.matchMedia(
     '(min-width: 768px) and (hover: hover) and (pointer: fine)'
 );
-// 커서의 현재 위치 좌표에 따라 툴팁을 표시하는 mousemove 이벤트 리스너 등록
-mailCopyBtn.addEventListener('mousemove', (e) => {
-    if(canTrackCursor.matches) {
-        const rect = mailCopyBtn.getBoundingClientRect();
-        // x, y 좌표값 구하기
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-    
-        mailTooltip.style.left = `${x}px`
-        mailTooltip.style.top = `${y}px`
-    }
-})
 
-// showToast(): 복사 성공/실패 메시지를 출력하는 토스트 표시
-let toastTimer;
+const COPY_FEEDBACK = {
+    default: { className: null, message: 'Copy Email' },
+    copied: { className: 'is-copied', message: 'Copied!' },
+    failed: { className: 'is-failed', message: 'Copy Failed. Please Retry.' }
+};
 
-function showToast(status) {
-    toastContainer.classList.remove('is-copied', 'is-failed');
-    toastContainer.classList.add(status, 'is-visible');
-
-    if(status === 'is-copied') {
-        toastMessage.textContent = "Copied!"
-    } else if(status === 'is-failed') {
-        toastMessage.textContent = "Copy Failed. Please Retry."
-    }
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
-        toastContainer.classList.remove('is-visible');
-    }, 2000);
-}
-
-// copyEmailToClipboard(): 이메일 버튼 클릭 시 이메일 주소 복사
-// navigator.clipboard API의 반환값은 promise이므로 async/await를 사용
+// copyEmailToClipboard: 이메일 주소를 클립보드에 복사
 function copyEmailToClipboard() {
     return navigator.clipboard.writeText(mailAddress.textContent);
 }
 
-// handleEmailCopy(): 이메일 복사 후 툴팁 텍스트 변경
+// handleEmailCopy: 복사 성공 또는 실패를 판단하고 결과를 전달
 async function handleEmailCopy() {
+    let feedback = COPY_FEEDBACK.copied;
+
     try {
         await copyEmailToClipboard();
-        if(isHovered && canTrackCursor.matches) {
-            mailTooltipText.textContent = "Copied!";
-            mailTooltip.classList.remove('is-failed');
-            mailTooltip.classList.add('is-copied');
-        } else {
-            showToast('is-copied');
-        }
     } catch(error) {
-        if(isHovered && canTrackCursor.matches) {
-            mailTooltipText.textContent = "Copy Failed. Please retry.";
-            mailTooltip.classList.remove('is-copied');
-            mailTooltip.classList.add('is-failed');
-        } else {
-            showToast('is-failed');
-        }
+        feedback = COPY_FEEDBACK.failed;
         console.log(error);
     }
+
+    showCopyFeedback(feedback);
 }
 
-// resetTooltipText(): 마우스가 버튼에서 벗어날 때 툴팁 텍스트 초기화
-function resetTooltip(){
-    mailTooltipText.textContent = "Copy email";
-    mailTooltip.classList.remove('is-copied', 'is-failed');
+// showCopyFeedback: 복사가 끝난 시점의 호버 상태에 따라 툴팁 또는 토스트를 선택
+function showCopyFeedback(feedback) {
+    if (isHovered && canTrackCursor.matches) {
+        updateCopyFeedback(mailTooltip, mailTooltipText, feedback);
+        return;
+    }
+
+    showToast(feedback);
+}
+
+// updateCopyFeedback: 표시 요소의 상태 클래스와 문구를 갱신
+function updateCopyFeedback(container, textElement, feedback) {
+    // 1. 기존 상태 클래스 모두 제거
+    container.classList.remove(
+        COPY_FEEDBACK.copied.className,
+        COPY_FEEDBACK.failed.className
+    );
+    // 2. 새로운 상태 클래스 추가
+    // feedback.className <=> 새로 추가할 클래스명이 있는가?
+    if (feedback.className) {
+        container.classList.add(feedback.className);
+    }
+
+    textElement.textContent = feedback.message;
+}
+
+// showToast: 토스트를 표시하고 숨김 타이머를 2초로 다시 설정
+function showToast(feedback) {
+    updateCopyFeedback(toastContainer, toastMessage, feedback);
+    toastContainer.classList.add('is-visible');
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+        toastContainer.classList.remove('is-visible');
+    }, 2000);
+}
+
+// trackCursor: 버튼 내부의 포인터 좌표를 계산해 툴팁 위치를 갱신
+function trackCursor(event) {
+    if (!canTrackCursor.matches) {
+        return;
+    }
+
+    const rect = mailCopyBtn.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    mailTooltip.style.left = `${x}px`;
+    mailTooltip.style.top = `${y}px`;
+}
+
+// handleEmailMouseEnter: 포인터가 이메일 버튼 위에 들어왔음을 기록
+function handleEmailMouseEnter() {
+    isHovered = true;
+}
+
+// resetTooltip: 포인터가 버튼을 벗어나면 툴팁의 상태와 좌표를 초기화
+function resetTooltip() {
+    isHovered = false;
+    updateCopyFeedback(mailTooltip, mailTooltipText, COPY_FEEDBACK.default);
 
     mailTooltip.style.left = "";
     mailTooltip.style.top = "";
 }
 
-// initContact(): 초기화 함수
-export function initContact(){
+// initContact: 이메일 버튼의 클릭과 포인터 이벤트를 등록
+export function initContact() {
     mailCopyBtn.addEventListener('click', handleEmailCopy);
-
-    mailCopyBtn.addEventListener('mouseleave', () => {
-        isHovered = false;
-        resetTooltip();
-    });
-    mailCopyBtn.addEventListener('mouseenter', () => {
-         isHovered = true;
-    });
-} 
+    mailCopyBtn.addEventListener('mousemove', trackCursor);
+    mailCopyBtn.addEventListener('mouseenter', handleEmailMouseEnter);
+    mailCopyBtn.addEventListener('mouseleave', resetTooltip);
+}
