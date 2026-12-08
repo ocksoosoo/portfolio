@@ -856,13 +856,34 @@ nav > ul > li > a.is-active::after {
     cursor: pointer;
   }
 
-.contact__tooltip {
-    position: absolute;
-    /* 임시 배치 */
-    right: 5%;
-    bottom: 0;
-    transform: translateY(50%);
+/* default */
+.copy-feedback .icon-check,
+.copy-feedback .icon-fail {
+  display: none;
+}
 
+/* copied */
+.copy-feedback.is-copied .icon-copy {
+  display: none;
+}
+.copy-feedback.is-copied .icon-check {
+  display: block;
+}
+
+/* copy failed */
+.copy-feedback.is-failed {
+  color: var(--color-error);
+}
+
+.copy-feedback.is-failed .icon-copy {
+  display: none;
+}
+.copy-feedback.is-failed .icon-fail {
+  display: block;
+}
+
+/* 공통 디자인: Tooltip & Toast */
+.copy-feedback {
     display: flex;
     align-items: center;
     gap: var(--space-3xs);
@@ -875,10 +896,35 @@ nav > ul > li > a.is-active::after {
     font-weight: var(--font-weight-medium);
     letter-spacing: var(--letter-spacing-en);
     white-space: nowrap;
+}
+
+/* Tooltip */
+.contact__tooltip {
+    position: absolute;
+    /* 임시 배치 */
+    right: 5%;
+    bottom: 0;
+    transform: translateY(50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    top: calc(var(--header-height) + 16px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
 
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s;
+}
+
+.toast.is-visible {
+    opacity: 1;
 }
 
 .contact__email > button:focus-visible .contact__tooltip {

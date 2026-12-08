@@ -72,6 +72,7 @@
     --color-secondary: #A6C8FF;
     --color-ternary: #DFF477;
     --color-inactive: #D6D6D6;
+    --color-error: #D0172C;
     /* letter spacing */
     --letter-spacing-kr: -0.04em;
     --letter-spacing-en: -0.02em; 
