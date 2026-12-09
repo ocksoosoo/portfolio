@@ -4,7 +4,7 @@ export function fadeInUp(target, options = {}) {
     const defaultOptions = {
         y: 30,
         opacity: 0,
-        duration: 0.8,
+        duration: 0.5,
         ease: "power2.out"
     }
     // 2. 기본 옵션과 전달받은 옵션 병합
