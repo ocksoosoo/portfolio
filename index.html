@@ -13,15 +13,35 @@
 <body>
     <header>
         <nav class="container">
-            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+            <button class="nav__toggle" type="button" aria-expanded="false">
                 <span>HOME</span>
             </button>
             <ul>
-                <li><a href="#hero" class="is-active" aria-current="location">HOME</a></li>
-                <li><a href="#profile">PROFILE</a></li>
-                <li><a href="#works">WORKS</a></li>
-                <li><a href="#lab">LAB</a></li>
-                <li><a href="#contact">CONTACT</a></li>
+                <li>
+                    <a href="#hero" class="is-active" aria-current="location">HOME
+                        <span class="nav__node"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#profile" class="is-active" aria-current="location">PROFILE
+                        <span class="nav__node"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#works" class="is-active" aria-current="location">WORKS
+                        <span class="nav__node"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#lab" class="is-active" aria-current="location">LAB
+                        <span class="nav__node"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#contact" class="is-active" aria-current="location">CONTACT
+                        <span class="nav__node"></span>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
@@ -479,6 +499,7 @@
 <!-- GSAP -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollToPlugin.min.js"></script>
 <!-- JavaScript -->
 <script type="module" src="./js/main.js"></script>    
 

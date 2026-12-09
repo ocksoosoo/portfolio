@@ -2,7 +2,7 @@
 import { initContact } from './contact.js';
 import { initHeader } from './header.js';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 function init() {
     initContact();
