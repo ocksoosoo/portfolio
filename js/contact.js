@@ -11,6 +11,8 @@ const mailTooltip = document.querySelector('.contact__tooltip');
 const mailTooltipText = document.querySelector('.contact__tooltip-text');
 const toastContainer = document.querySelector('.toast');
 const toastMessage = document.querySelector('.toast__message');
+const wordmarkMask = document.querySelector('.contact__workmark-mask')
+const wordmark = document.querySelector('.contact__workmark')
 
 // 상태 변수
 let isHovered = false;
@@ -27,6 +29,7 @@ const COPY_FEEDBACK = {
     failed: { className: 'is-failed', message: 'Copy Failed. Please Retry.' }
 };
 
+// initContactAnimation: 타이틀 섹션과 콘텐츠에 fadeInUp 애니메이션를 적용 
 function initContactAnimation() {
     fadeInUp(contactTitle, {
         scrollTrigger: {
@@ -48,6 +51,11 @@ function initContactAnimation() {
 
     tl.add(fadeInUp(mailCopyBtn));
     tl.add(fadeInUp(contactSocials));
+    tl.add(gsap.from(wordmark, {
+        yPercent: 100,
+        duration: 0.8,
+        ease: "power2.inout",
+    }));
 }
 
 // copyEmailToClipboard: 이메일 주소를 클립보드에 복사
