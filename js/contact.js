@@ -36,7 +36,6 @@ function initContactAnimation() {
             trigger: contactTitle,
             start: "top 70%",
             once: true,
-            markers: true,
         }
     });
 
@@ -45,7 +44,6 @@ function initContactAnimation() {
             trigger: mailCopyBtn,
             start: "top 80%",
             once: true,
-            markers: true,
         }
     })
 
