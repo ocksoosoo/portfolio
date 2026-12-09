@@ -1,12 +1,18 @@
 // contact section
+import { fadeInUp } from "./common.js";
 
 // DOM 요소
+const contactSection = document.querySelector('#contact');
+const contactTitle = contactSection.querySelector('.heading');
+const contactSocials = document.querySelector('.contact__socials');
 const mailCopyBtn = document.querySelector('.contact__email-copy');
 const mailAddress = document.querySelector('.contact__email-address');
 const mailTooltip = document.querySelector('.contact__tooltip');
 const mailTooltipText = document.querySelector('.contact__tooltip-text');
 const toastContainer = document.querySelector('.toast');
 const toastMessage = document.querySelector('.toast__message');
+const wordmarkMask = document.querySelector('.contact__workmark-mask')
+const wordmark = document.querySelector('.contact__workmark')
 
 // 상태 변수
 let isHovered = false;
@@ -22,6 +28,35 @@ const COPY_FEEDBACK = {
     copied: { className: 'is-copied', message: 'Copied!' },
     failed: { className: 'is-failed', message: 'Copy Failed. Please Retry.' }
 };
+
+// initContactAnimation: 타이틀 섹션과 콘텐츠에 fadeInUp 애니메이션를 적용 
+function initContactAnimation() {
+    fadeInUp(contactTitle, {
+        scrollTrigger: {
+            trigger: contactTitle,
+            start: "top 70%",
+            once: true,
+            markers: true,
+        }
+    });
+
+    const tl = gsap.timeline({
+        scrollTrigger: {
+            trigger: mailCopyBtn,
+            start: "top 80%",
+            once: true,
+            markers: true,
+        }
+    })
+
+    tl.add(fadeInUp(mailCopyBtn));
+    tl.add(fadeInUp(contactSocials));
+    tl.add(gsap.from(wordmark, {
+        yPercent: 100,
+        duration: 0.8,
+        ease: "power2.inout",
+    }));
+}
 
 // copyEmailToClipboard: 이메일 주소를 클립보드에 복사
 function copyEmailToClipboard() {
@@ -109,6 +144,8 @@ function resetTooltip() {
 
 // initContact: 이메일 버튼의 클릭과 포인터 이벤트를 등록
 export function initContact() {
+    initContactAnimation();
+
     mailCopyBtn.addEventListener('click', handleEmailCopy);
     mailCopyBtn.addEventListener('mousemove', trackCursor);
     mailCopyBtn.addEventListener('mouseenter', handleEmailMouseEnter);
