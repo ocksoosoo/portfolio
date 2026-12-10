@@ -6,6 +6,11 @@ body {
   letter-spacing: var(--letter-spacing-kr);
 }
 
+/* 스크롤 잠금 상태 클래스 */
+body.is-scroll-locked {
+  overflow: hidden;
+}
+
 /* 키보드로 이동했을 때 표시되는 공통 포커스 링 */
 :focus-visible {
   outline: 2px solid var(--color-text);
@@ -1235,6 +1240,8 @@ nav a.is-active .nav__node {
     background: none;
     color: var(--color-text);
     font: inherit;
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
   }
 
@@ -1271,14 +1278,26 @@ nav a.is-active .nav__node {
 
   nav > ul > li > a {
     flex-direction: row;
-    justify-content: space-between;
-    min-height: var(--space-l);
+    justify-content: center;
+    gap: var(--space-2xs);
+    min-height: 48px;
     padding: 0 var(--space-compact);
+    font-size: 16px;
   }
 
   .nav__node {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
+    order: -1;
+    display: none;
+  }
+
+  nav a.is-active .nav__node {
+    display: block;
+  }
+
+  nav a.is-active {
+    font-weight: var(--font-weight-semibold);
   }
 
   /* Hero */

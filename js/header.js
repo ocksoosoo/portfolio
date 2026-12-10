@@ -2,6 +2,10 @@ const headerSection = document.querySelector("header");
 const nav = document.querySelector("header > nav");
 const navLinks = document.querySelectorAll("header a");
 
+const body = document.querySelector("body");
+const toggleMenuBtn = document.querySelector(".nav__toggle");
+const toggleMenu = document.querySelector(".nav__toggle > span");
+
 let isNavigating = false;
 let navLine = null;
 
@@ -9,17 +13,66 @@ let navLine = null;
 let navTimeline = null;
 let navigatingLink = null;
 
+// media query
 const navLineMediaQuery = window.matchMedia("(min-width: 768px)");
+
+
+function setScrollLock(isOpen) {
+    if(isOpen) {
+        body.classList.add("is-scroll-locked");
+    } else {
+        body.classList.remove("is-scroll-locked");
+    }
+}
+
+// closeMobileMenu: 상태 상관 없이 메뉴를 닫음
+function closeMobileMenu() {
+    toggleMenuBtn.setAttribute("aria-expanded", false);
+    setScrollLock(false);
+}
+
+function toggleMobileMenu() {
+    const wasOpen = toggleMenuBtn.getAttribute("aria-expanded") === "true";
+
+    if(wasOpen) {
+        closeMobileMenu();
+    } else {
+        toggleMenuBtn.setAttribute("aria-expanded", !wasOpen);
+        setScrollLock(true);
+    }
+
+    console.log(wasOpen);
+}
+
+function initMobileMenu() {
+    toggleMenuBtn.addEventListener("click", toggleMobileMenu);
+
+    document.addEventListener("click", (e) => {
+        const wasOpen = toggleMenuBtn.getAttribute("aria-expanded") === "true";
+        if(wasOpen && !headerSection.contains(e.target)) {
+            closeMobileMenu();
+        }
+    });
+
+    navLineMediaQuery.addEventListener("change", (e) => {
+        if(e.matches) {
+            closeMobileMenu();
+        }
+    });
+}
 
 // === Navigation State ===
 // setActiveNav: 메뉴 활성화
 function setActiveNav(activeLink) {
-    // 1. 모든 메뉴의 is-active 클래스 제거
+    // 모든 메뉴의 is-active 클래스 제거
     navLinks.forEach((link) => {
         link.classList.remove("is-active");
     });
-    // 2. 전달받은 메뉴에 is-active 클래스 추가
+    // 전달받은 메뉴에 is-active 클래스 추가
     activeLink.classList.add("is-active");
+
+    // 모바일 드롭다운 메뉴명 동기화
+    toggleMenu.textContent = activeLink.textContent.trim();
 }
 
 // === Navigation Line ===
@@ -155,6 +208,8 @@ function handleNavClick(e) {
         setNavLine(link);
     } else {
         hideNavLine();
+        setActiveNav(link);
+        closeMobileMenu();
     }
 
     // timeline으로 연결선 펼치기 + 스크롤 이동 동시 진행, 완료 시 완료 함수 호출
@@ -188,4 +243,5 @@ export function initHeader() {
     navLine = createNavLine();
     initNavScrollTrigger();
     initNavClick();
+    initMobileMenu();
 }
