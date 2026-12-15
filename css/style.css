@@ -187,7 +187,8 @@ nav a.is-active .nav__node {
   transition: clip-path 0.25s ease;
 }
 
-.hero__keyword:hover {
+.hero__keyword:hover,
+.hero__keyword.is-dragging {
   clip-path: polygon(
     0 0,
     calc(100% - 16px) 0,
@@ -213,7 +214,8 @@ nav a.is-active .nav__node {
     pointer-events: none;
 }
 
-.hero__keyword:hover::after {
+.hero__keyword:hover::after,
+ .hero__keyword.is-dragging::after{
     opacity: 1;
 }
 
