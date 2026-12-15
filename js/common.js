@@ -1,4 +1,4 @@
-// fadeInUp: 타이틀 전환 효과
+// fadeInUp: 아래에서 위로 등장하는 전환 효과
 export function fadeInUp(target, options = {}) {
     // 1. 기본 애니메이션 옵션 설정
     const defaultOptions = {
