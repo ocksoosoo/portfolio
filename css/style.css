@@ -170,11 +170,51 @@ nav a.is-active .nav__node {
 }
 
 .hero__keyword {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+
   position: absolute;
   font-family: var(--font-display);
   font-size: clamp(16px, 1.67vw, var(--font-size-emphasis));
   padding: var(--space-compact);
   user-select: none;
+
+  transition: clip-path 0.25s ease;
+}
+
+.hero__keyword:hover {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% 100%,
+    0 100%
+  );
+  cursor: grab;
+}
+
+/* 종이 접힘 효과  */
+.hero__keyword::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    background-color: rgba(0, 0, 0, 0.15);
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.hero__keyword:hover::after {
+    opacity: 1;
 }
 
 .job-identity {
