@@ -157,6 +157,7 @@ nav a.is-active .nav__node {
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 }
 
 .hero__main > h1 {
@@ -173,6 +174,7 @@ nav a.is-active .nav__node {
   font-family: var(--font-display);
   font-size: clamp(16px, 1.67vw, var(--font-size-emphasis));
   padding: var(--space-compact);
+  user-select: none;
 }
 
 .job-identity {
@@ -189,7 +191,7 @@ nav a.is-active .nav__node {
 
 /* solid fundamentals */
 .hero__keyword:first-child {
-  top: 28%;
+  top: 40%;
   left: 12%;
 }
 
@@ -213,13 +215,13 @@ nav a.is-active .nav__node {
 
 /* problem solving */
 .hero__keyword:nth-child(5) {
-  top: 58%;
+  top: 65%;
   left: 25%;
 }
 
 /* clear communication */
 .hero__keyword:last-child {
-  top: 28%;
+  top: 8%;
   left: 74%;
 }
 

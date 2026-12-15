@@ -1,0 +1,91 @@
+import { fadeInUp } from "./common.js";
+
+// DOM
+const heroTop = document.querySelector(".hero__top");
+const heroTypo = document.querySelector(".hero__main > h1");
+const heroKeywords = document.querySelectorAll(".hero__keyword");
+const container = document.querySelector(".hero__main");
+
+const isDesktop = window.matchMedia("(min-width: 1024px)");
+
+// 애니메이션 인스턴스 저장을 위한 map 객체 생성
+const animationMap = new Map();
+
+// getFloatingBounds: 왼쪽 이탈 및 오른쪽 재등장에 필요한 x 이동거리 계산
+function getFloatingBounds(keyword) {
+    const containerRect = container.getBoundingClientRect();
+    const keywordRect = keyword.getBoundingClientRect();
+
+    const endX = containerRect.left - keywordRect.right;
+    const startX = containerRect.right - keywordRect.left;
+
+    return { endX, startX };
+}
+
+// floatingKeyword: 개별 키워드 플로팅 동작 및 반복 제어
+function floatingKeyword(keyword, speed) {
+    // 이동 거리
+    const keywordBounds = getFloatingBounds(keyword);
+    // 최초 이동 거리
+    const moveDistance = Math.abs(keywordBounds.endX);
+    const moveDuration = moveDistance / speed;
+    // 재등장 이후의 이동 거리(오른쪽)
+    const repeatDistance = Math.abs(keywordBounds.endX - keywordBounds.startX);
+    const repeatDuration = repeatDistance / speed;
+
+    const firstTween = gsap.to(keyword, {
+        x: keywordBounds.endX,
+        duration: moveDuration,
+        ease: "none",
+        onComplete: () => {
+            // 오른쪽 재배치
+            gsap.set(keyword, {
+                x: keywordBounds.startX,
+            });
+
+            // 재등장 및 무한 반복
+            const repeatTween = gsap.to(keyword, {
+                x: keywordBounds.endX,
+                duration: repeatDuration,
+                ease: "none",
+                delay: 0.8,
+                repeat: -1,
+                repeatDelay: 0.7,
+            });
+
+            animationMap.set(keyword, repeatTween);
+        }
+    })
+    animationMap.set(keyword, firstTween);
+};
+
+// initFloatingAnimation: 전체 키워드의 플로팅 애니메이션 초기화
+function initFloatingAnimation() {
+    if(!isDesktop.matches) return;
+
+    const speeds = [95, 80, 85, 100, 95, 80];
+
+    heroKeywords.forEach((keyword, index) => {
+        floatingKeyword(keyword, speeds[index]);
+    });
+
+    console.log(animationMap);
+}
+
+// initHeroAnimation: fadeInUp 전환 효과
+function initHeroAnimation() {
+    const tl = gsap.timeline({
+        onComplete: initFloatingAnimation,
+    });
+
+    tl.add(fadeInUp(heroTop));
+    tl.add(fadeInUp(heroTypo));
+    tl.add(fadeInUp(heroKeywords, {
+        duration: 0.6,
+        stagger: 0.1,
+    }));
+}
+
+export function initHero() {
+    initHeroAnimation();
+}

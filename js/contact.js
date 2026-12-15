@@ -29,7 +29,7 @@ const COPY_FEEDBACK = {
     failed: { className: 'is-failed', message: 'Copy Failed. Please Retry.' }
 };
 
-// initContactAnimation: 타이틀 섹션과 콘텐츠에 fadeInUp 애니메이션를 적용 
+// initContactAnimation: 섹션 타이틀과 콘텐츠에 fadeInUp 애니메이션를 적용 
 function initContactAnimation() {
     fadeInUp(contactTitle, {
         scrollTrigger: {
