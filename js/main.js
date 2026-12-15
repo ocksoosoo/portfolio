@@ -3,7 +3,7 @@ import { initContact } from './contact.js';
 import { initHeader } from './header.js';
 import { initHero } from './hero.js';
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, Draggable);
 
 function init() {
     initHero();
