@@ -68,8 +68,22 @@ function initFloatingAnimation() {
     heroKeywords.forEach((keyword, index) => {
         floatingKeyword(keyword, speeds[index]);
     });
+}
 
-    console.log(animationMap);
+
+// handleKeywordHover: 부유 중인 키워드들의 동작을 일시정지/재개
+function handleKeywordHover(event) {
+    const keyword = event.currentTarget; // 이벤트가 발생한 키워드(DOM)를 바로 반환
+    const animation = animationMap.get(keyword); // 해당 키워드의 Tween 가져오기
+
+    // animation(Tween)이 없거나 desktop 실행 조건이 아니면 조기 반환
+    if(!animation || !isDesktop.matches) return;
+
+    if(event.type === "mouseenter") {
+        animation.pause();
+    } else if(event.type === "mouseleave") {
+        animation.resume();
+    } 
 }
 
 // initHeroAnimation: fadeInUp 전환 효과
@@ -88,4 +102,8 @@ function initHeroAnimation() {
 
 export function initHero() {
     initHeroAnimation();
+    heroKeywords.forEach((keyword) => {
+        keyword.addEventListener("mouseenter", handleKeywordHover);
+        keyword.addEventListener("mouseleave", handleKeywordHover);
+    });
 }
