@@ -10,6 +10,7 @@ const desktopMediaQuery = window.matchMedia("(min-width: 1024px)");
 
 let isDragging = false;
 let isTransitioning = false;
+let heroEntranceTl;
 
 // 키워드별 재생 중인 Tween과 이동 속도 저장
 const animationMap = new Map();
@@ -142,13 +143,13 @@ function initKeywordDrag() {
 
 // initHeroAnimation: 상단 문구, 제목, 키워드 순서로 등장 효과 재생
 function initHeroAnimation() {
-    const tl = gsap.timeline({
+    heroEntranceTl = gsap.timeline({
         onComplete: initFloatingAnimation,
     });
 
-    tl.add(fadeInUp(heroTop));
-    tl.add(fadeInUp(heroTitle));
-    tl.add(fadeInUp(heroKeywords, {
+    heroEntranceTl.add(fadeInUp(heroTop));
+    heroEntranceTl.add(fadeInUp(heroTitle));
+    heroEntranceTl.add(fadeInUp(heroKeywords, {
         duration: 0.6,
         stagger: 0.1,
     }));
@@ -157,6 +158,11 @@ function initHeroAnimation() {
 // pauseFloatingAnimation: 플로팅 애니메이션 중단. intro.js로 export
 export function pauseFloatingAnimation() {
     isTransitioning = true;
+
+    if (heroEntranceTl && heroEntranceTl.progress() < 1) {
+        heroEntranceTl.progress(1); // 타임라인을 완료 지점으로 즉시 이동
+    }
+
     heroMain.classList.add("is-transitioning");
 
     animationMap.forEach((animation) => {
@@ -166,6 +172,22 @@ export function pauseFloatingAnimation() {
     heroKeywords.forEach((keyword) => {
         Draggable.get(keyword)?.disable();
     });
+}
+
+export function resumeFloatingAnimation() {
+    isTransitioning = false;
+    heroMain.classList.remove("is-transitioning");
+
+    if (animationMap.size === 0) {
+        initFloatingAnimation();
+    } else {
+        animationMap.forEach((animation) => {
+            animation.resume();
+    });
+
+    heroKeywords.forEach((keyword) => {
+        Draggable.get(keyword)?.enable();
+    })};
 }
 
 export function initHero() {

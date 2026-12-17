@@ -1,5 +1,5 @@
 // Import
-import { pauseFloatingAnimation } from "./hero.js";
+import { pauseFloatingAnimation, resumeFloatingAnimation } from "./hero.js";
 import { fadeInUp } from "./common.js";
 // DOM
 const header = document.querySelector("header");
@@ -165,7 +165,14 @@ function addIntroEntrance(tl) {
 // initIntroTransition: 타임라인 생성 및 ScrollTrigger 진행률 연동
 function initIntroTransition() {
     gsap.set(introTitle, { opacity: 0});
-    const tl = gsap.timeline({ paused: true }); // 자동 재생 방지
+    const tl = gsap.timeline({ 
+        paused: true, // 자동재생 방지
+        onReverseComplete() {
+            tl.clear();
+            isPrepared = false;
+            resumeFloatingAnimation();
+        }, // onReversedComplete: 타임라임이 역재생되어 시작 지점에 도달했을 때 실행되는 콜백
+    }); 
 
     let isPrepared = false; // 첫 스크롤에서만 좌표 계산 및 전환 등록
     // ScrollTrigger 독립 생성
