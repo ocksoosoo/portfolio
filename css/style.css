@@ -212,6 +212,8 @@ nav a.is-active .nav__node {
   letter-spacing: -0.04em;
   white-space: nowrap;
   user-select: none;
+  transform: scaleY(2.3);
+  translate: 0 -18dvh;
 }
 
 .hero__keyword {
@@ -279,13 +281,13 @@ nav a.is-active .nav__node {
 
 /* solid fundamentals */
 .hero__keyword:first-child {
-  top: 40%;
+  top: 27%;
   left: 12%;
 }
 
 /* ui engineering */
 .hero__keyword:nth-child(2) {
-  top: 33%;
+  top: 35%;
   left: 54%;
 }
 
@@ -297,19 +299,19 @@ nav a.is-active .nav__node {
 
 /* visual storytelling */
 .hero__keyword:nth-child(4) {
-  top: 67%;
+  top: 65%;
   left: 63%;
 }
 
 /* problem solving */
 .hero__keyword:nth-child(5) {
-  top: 60%;
+  top: 52%;
   left: 25%;
 }
 
 /* clear communication */
 .hero__keyword:last-child {
-  top: 15%;
+  top: 10%;
   left: 74%;
 }
 
