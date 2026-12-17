@@ -42,8 +42,8 @@ body.is-scroll-locked {
 }
 
 #intro {
-  background-color: var(--color-text);
-  color: var(--color-text-reverse);
+  background-color: var(--color-background);
+  color: var(--color-text);
 }
 
 .heading {
@@ -58,6 +58,7 @@ body.is-scroll-locked {
 
 /* header */
 header {
+  width: 100%;
   height: 80px;
   margin-bottom: var(--space-xl);
   font-family: var(--font-en);
@@ -65,6 +66,25 @@ header {
   top: 0;
   background-color: var(--color-background);
   z-index: 100;
+}
+
+
+@media (width >= 1024px) {
+  header {
+    position: fixed;
+    left: 0;
+    margin-bottom: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-100%);
+    transition: opacity 0.4s, transform 0.4s, visibility 0.4s;
+  }
+  
+  header.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
 }
 
 /* 모바일 메뉴 */
@@ -141,7 +161,6 @@ nav a.is-active .nav__node {
 }
 
 .hero__top {
-  margin-bottom: var(--space-xl);
   display: flex;
   justify-content: space-between;
   font-family: var(--font-en);
@@ -158,6 +177,32 @@ nav a.is-active .nav__node {
   justify-content: center;
   align-items: center;
   overflow: hidden;
+}
+
+@media (width >= 1024px) {
+  .hero__main.is-transitioning {
+    overflow: visible;
+  }
+
+  .hero__main.is-transitioning > h1 {
+    position: relative;
+    z-index: 30;
+  }
+  
+  .hero__keywords {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero__keyword {
+    pointer-events: auto;
+  }
+}
+
+/* 키워드 일렬 정렬 시 포인터를 pointer로 변경 */
+.hero__main.is-transitioning .hero__keyword:hover {
+  cursor: pointer;
 }
 
 .hero__main > h1 {
@@ -183,6 +228,7 @@ nav a.is-active .nav__node {
   font-size: clamp(16px, 1.67vw, var(--font-size-emphasis));
   padding: var(--space-compact);
   user-select: none;
+  z-index: 20;
 
   transition: clip-path 0.25s ease;
 }
@@ -239,31 +285,31 @@ nav a.is-active .nav__node {
 
 /* ui engineering */
 .hero__keyword:nth-child(2) {
-  top: 35%;
+  top: 33%;
   left: 54%;
 }
 
 /* Thoughtful ux */
 .hero__keyword:nth-child(3) {
-  top: 8%;
+  top: 18%;
   left: 30%;
 }
 
 /* visual storytelling */
 .hero__keyword:nth-child(4) {
-  top: 75%;
+  top: 67%;
   left: 63%;
 }
 
 /* problem solving */
 .hero__keyword:nth-child(5) {
-  top: 65%;
+  top: 60%;
   left: 25%;
 }
 
 /* clear communication */
 .hero__keyword:last-child {
-  top: 8%;
+  top: 15%;
   left: 74%;
 }
 
@@ -274,30 +320,35 @@ nav a.is-active .nav__node {
   margin-bottom: var(--space-section);
 }
 
-/* 스크롤 전환 중 Intro 배경으로 확장되는 세로선 */
-.intro__line {
-  display: none;
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 2px;
-  height: 64px;
-  translate: -50% 0;
-  background-color: var(--color-text);
-  pointer-events: none;
+/* scroll pin 대상 */
+.intro-stage {
+  position: relative;
 }
 
 @media (width >= 1024px) {
-  /* 세로선이 배경을 채우는 동안의 Intro 색상 */
-  #intro.is-background-transitioning {
+  .intro-stage {
+    height: calc(100dvh + 200px);
+    margin-bottom: var(--space-section);
+    overflow: hidden;
     background-color: var(--color-background);
-    color: var(--color-text);
   }
 
-  #intro.is-background-transitioning > .intro__line {
-    display: block;
+  .intro-track {
+    position: relative;
   }
-}
+
+  .intro-track> #hero {
+    min-height: calc(100dvh + 200px);
+    margin-bottom: 200px;
+  }
+
+  .intro-track > #intro {
+    min-height: 100dvh;
+    margin-bottom: 0;
+    position: relative;
+    background-color: var(--color-text);
+    color: var(--color-text-reverse);
+  }
 
 .intro__container {
   position: relative;
@@ -336,10 +387,12 @@ nav a.is-active .nav__node {
 .intro__contents > h3 {
   font-size: clamp(var(--font-size-emphasis), 4.44vw, var(--font-size-display));
   font-weight: var(--font-weight-bold);
+  color: var(--color-text-reverse);
 }
 
 .intro__contents > p {
   max-width: 42em;
+  color: var(--color-text-reverse);
   font-size: clamp(16px, 1.39vw, var(--font-size-body));
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-body);
@@ -1118,7 +1171,7 @@ nav a.is-active .nav__node {
     justify-content: center;
     gap: var(--space-3xs);
   }
-
+  
   .hero__keyword {
     position: static;
   }
@@ -1563,4 +1616,4 @@ nav a.is-active .nav__node {
     grid-template-columns: minmax(0, 1fr);
   }
 
-}
+}}
