@@ -1,5 +1,5 @@
 // Import
-import { pauseFloatingAnimation } from "./hero.js";
+import { pauseFloatingAnimation, resumeFloatingAnimation } from "./hero.js";
 import { fadeInUp } from "./common.js";
 // DOM
 const header = document.querySelector("header");
@@ -119,6 +119,15 @@ function addHeroTransition(tl) {
         ease: "power2.inOut",
     }, "<");
 
+    tl.to(heroTitle, {
+        filter: "blur(10px)",
+        opacity: 0.8,
+        duration: 1.5,
+        ease: "power2.inOut",
+    }, "-=1.5");
+
+    
+
     // intro 배경 진입 시 herotitle 숨김
     tl.set(heroTitle, {
         autoAlpha: 0,
@@ -160,12 +169,27 @@ function addIntroEntrance(tl) {
         duration: 0.8,
         stagger: 0.15,
     }));
+
+    tl.to({}, { duration: 0.4 });
 }
 
 // initIntroTransition: 타임라인 생성 및 ScrollTrigger 진행률 연동
 function initIntroTransition() {
     gsap.set(introTitle, { opacity: 0});
-    const tl = gsap.timeline({ paused: true }); // 자동 재생 방지
+    const tl = gsap.timeline({ 
+        paused: true, // 자동재생 방지
+        onReverseComplete() {
+            tl.clear();
+
+            gsap.set([introImage, introRole, ...introParagraphs], {
+                y: 0,
+                opacity: 1,
+            });
+
+            isPrepared = false;
+            resumeFloatingAnimation();
+        }, // onReversedComplete: 타임라임이 역재생되어 시작 지점에 도달했을 때 실행되는 콜백
+    }); 
 
     let isPrepared = false; // 첫 스크롤에서만 좌표 계산 및 전환 등록
     // ScrollTrigger 독립 생성
@@ -173,7 +197,7 @@ function initIntroTransition() {
         trigger: introStage,
         pin: true,
         start: "top -200px",
-        end: "+=1500",
+        end: "+=3000",
         markers: true,
 
         // 스크롤 진행률에 따른 타임라인 및 헤더 상태 갱신
@@ -188,16 +212,20 @@ function initIntroTransition() {
             }
 
             // 스크롤 진행률에 맞춘 타임라인 재생 위치 보간
-            gsap.to(tl, {
-                progress,
-                duration: 0.5,
-                ease: "power2.out",
-                overwrite: true,
-            });
+            if (progress === 1) {
+                gsap.killTweensOf(tl);
+                tl.progress(1);
+            } else {
+                gsap.to(tl, {
+                    progress,
+                    duration: 0.8,
+                    ease: "power2.out",
+                    overwrite: true,
+                });
 
             header.classList.toggle("is-visible", progress >= 0.9);
-        },
-    });
+        };
+    }});
 }
 
 // initIntro: 데스크톱 INTRO 전환 초기화
