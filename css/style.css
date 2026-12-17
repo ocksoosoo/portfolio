@@ -161,7 +161,6 @@ nav a.is-active .nav__node {
 }
 
 .hero__top {
-  margin-bottom: var(--space-xl);
   display: flex;
   justify-content: space-between;
   font-family: var(--font-en);
@@ -181,6 +180,15 @@ nav a.is-active .nav__node {
 }
 
 @media (width >= 1024px) {
+  .hero__main.is-transitioning {
+    overflow: visible;
+  }
+
+  .hero__main.is-transitioning > h1 {
+    position: relative;
+    z-index: 30;
+  }
+  
   .hero__keywords {
     position: absolute;
     inset: 0;
@@ -277,31 +285,31 @@ nav a.is-active .nav__node {
 
 /* ui engineering */
 .hero__keyword:nth-child(2) {
-  top: 35%;
+  top: 33%;
   left: 54%;
 }
 
 /* Thoughtful ux */
 .hero__keyword:nth-child(3) {
-  top: 8%;
+  top: 18%;
   left: 30%;
 }
 
 /* visual storytelling */
 .hero__keyword:nth-child(4) {
-  top: 75%;
+  top: 67%;
   left: 63%;
 }
 
 /* problem solving */
 .hero__keyword:nth-child(5) {
-  top: 65%;
+  top: 60%;
   left: 25%;
 }
 
 /* clear communication */
 .hero__keyword:last-child {
-  top: 8%;
+  top: 15%;
   left: 74%;
 }
 
@@ -319,26 +327,28 @@ nav a.is-active .nav__node {
 
 @media (width >= 1024px) {
   .intro-stage {
-    min-height: 100dvh;
+    height: calc(100dvh + 200px);
+    margin-bottom: var(--space-section);
+    overflow: hidden;
     background-color: var(--color-background);
   }
 
-  .intro-stage > #hero {
+  .intro-track {
+    position: relative;
+  }
+
+  .intro-track> #hero {
+    min-height: calc(100dvh + 200px);
+    margin-bottom: 200px;
+  }
+
+  .intro-track > #intro {
     min-height: 100dvh;
     margin-bottom: 0;
+    position: relative;
+    background-color: var(--color-text);
+    color: var(--color-text-reverse);
   }
-
-  .intro-stage > #intro {
-    position: absolute;
-    inset: 0;
-    margin-bottom: 0;
-  }
-
-  .intro-stage > #hero,
-  .intro-stage > #intro {
-    background-color: transparent;
-  }
-}
 
 .intro__container {
   position: relative;
@@ -377,6 +387,7 @@ nav a.is-active .nav__node {
 .intro__contents > h3 {
   font-size: clamp(var(--font-size-emphasis), 4.44vw, var(--font-size-display));
   font-weight: var(--font-weight-bold);
+  color: var(--color-text-reverse);
 }
 
 .intro__contents > p {
@@ -1605,4 +1616,4 @@ nav a.is-active .nav__node {
     grid-template-columns: minmax(0, 1fr);
   }
 
-}
+}}

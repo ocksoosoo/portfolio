@@ -1,5 +1,6 @@
 // Import
 import { pauseFloatingAnimation } from "./hero.js";
+import { fadeInUp } from "./common.js";
 // DOM
 const header = document.querySelector("header");
 const introStage = document.querySelector(".intro-stage");
@@ -8,6 +9,11 @@ const heroMain = document.querySelector(".hero__main");
 const heroTitle = document.querySelector(".hero__main > h1");
 const keywordGroup = document.querySelector(".hero__keywords");
 const heroKeywords = document.querySelectorAll(".hero__keyword");
+const introTrack = document.querySelector(".intro-track");
+const introTitle = document.querySelector(".intro__contents > h3");
+const introImage = document.querySelector(".intro__image");
+const introRole = document.querySelector(".intro__contents > span");
+const introParagraphs = document.querySelectorAll(".intro__contents > p");
 
 const desktopMediaQuery = window.matchMedia("(min-width: 1024px)");
 
@@ -90,31 +96,75 @@ function addKeywordTransition(tl) {
         y: `-=${exitDistance}`,
         filter: "blur(4px)",
         autoAlpha: 0,
-        duration: 1,
+        duration: 1.2,
         ease: "power2.inOut",
     });
 }
 
 // addHeroTransition: HERO 타이틀 이동 및 동시 배경색 전환 등록
 function addHeroTransition(tl) {
-    // HERO 타이틀 이동
-    tl.to(heroTitle, {
-        y: window.innerHeight * 0.4,
-        duration: 1.2,
-        ease: "power2.inOut",
-    });
+    const moveDistance = introSection.offsetTop - 200; // 요소의 offsetParent 상단을 기준으로 자신의 상단까지의 거리를 px 단위로 반환
 
-    // 배경 전환
-    tl.to(introStage, {
-        backgroundColor: "#141414",
-        duration: 1.2,
+    // HERO 타이틀 하향 이동
+    tl.to(heroTitle, {
+        y: moveDistance + 200,
+        duration: 2,
+        ease: "power2.inOut",
+    }, "-=0.6");
+
+    // 화면 이동
+    tl.to(introTrack, {
+        y: -moveDistance,
+        duration: 2,
         ease: "power2.inOut",
     }, "<");
+
+    // intro 배경 진입 시 herotitle 숨김
+    tl.set(heroTitle, {
+        autoAlpha: 0,
+    });
+}
+
+function addIntroEntrance(tl) {
+    const split = SplitText.create(introTitle, {
+        type: "chars",
+    });
+
+    gsap.set(split.chars, {
+        opacity: 0,
+        y: 50,
+    });
+
+    gsap.set(introTitle, { opacity: 1});
+
+    tl.add(fadeInUp(introImage, {
+        y: 50,
+        duration: 0.8,
+    }));
+
+    tl.add(fadeInUp(introRole, {
+        y: 50,
+        duration: 0.8,
+    }));
+
+    tl.to(split.chars, {
+        y: 0,
+        opacity: 1,
+        stagger: 0.03,
+        duration: 0.8,
+        ease: "power2.out",
+    });
+
+    tl.add(fadeInUp(introParagraphs, {
+        y: 50,
+        duration: 0.8,
+        stagger: 0.15,
+    }));
 }
 
 // initIntroTransition: 타임라인 생성 및 ScrollTrigger 진행률 연동
 function initIntroTransition() {
-    gsap.set(introSection, { autoAlpha: 0 });
+    gsap.set(introTitle, { opacity: 0});
     const tl = gsap.timeline({ paused: true }); // 자동 재생 방지
 
     let isPrepared = false; // 첫 스크롤에서만 좌표 계산 및 전환 등록
@@ -133,6 +183,7 @@ function initIntroTransition() {
 
                 addKeywordTransition(tl);
                 addHeroTransition(tl);
+                addIntroEntrance(tl);
                 isPrepared = true;
             }
 
