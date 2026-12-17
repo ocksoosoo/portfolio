@@ -192,6 +192,7 @@ nav a.is-active .nav__node {
   .hero__keywords {
     position: absolute;
     inset: 0;
+    z-index: 40;
     pointer-events: none;
   }
 
