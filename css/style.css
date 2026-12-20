@@ -521,7 +521,7 @@ nav a.is-active .nav__node {
 }
 
 .skills__box:hover .skills__title-container > svg {
-  transform: scale(1.15);
+  transform: scale(1.25);
 }
 
 .skills__list {

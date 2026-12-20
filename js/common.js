@@ -13,3 +13,14 @@ export function fadeInUp(target, options = {}) {
     // 3. GSAP 애니메이션 생성 및 반환
     return gsap.from(target, mergedOptions);
 }
+
+export function profileFadeIn(target, trigger = target, options = {}) {
+  fadeInUp(target, {
+    ...options,
+    scrollTrigger: {
+        trigger: trigger,
+        start: "top 80%",
+        once: true,
+    }
+  });
+}
