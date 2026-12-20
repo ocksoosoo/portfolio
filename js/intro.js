@@ -170,7 +170,7 @@ function addIntroEntrance(tl) {
         stagger: 0.15,
     }));
 
-    tl.to({}, { duration: 0.4 });
+    tl.to({}, { duration: 0.2 });
 }
 
 // initIntroTransition: 타임라인 생성 및 ScrollTrigger 진행률 연동
