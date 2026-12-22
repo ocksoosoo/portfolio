@@ -563,6 +563,7 @@ nav a.is-active .nav__node {
   align-items: flex-start;
   gap: var(--space-2xs);
   counter-increment: project;
+  --horizontal-line-scale: 1;
 }
 
 .works__marker {
@@ -641,13 +642,10 @@ nav a.is-active .nav__node {
   bottom: calc(-1 * (var(--space-project) + var(--works-active-node-radius)));
 }
 
-/* show-track: 세로 연결선과 대기 노드 표시 */
-/* mobing: 노드가 이동 중인 상태 */
+/* moving: 노드가 이동 중인 상태 */
 /* 추후 인터랙션 제어용 */
-.works__list--show-track .works__track,
-.works__list--show-track .works__node,
-.works__list--moving .works__track,
-.works__list--moving .works__node {
+.works__list.is-moving .works__track,
+.works__list.is-moving .works__node {
   opacity: 1;
 }
 
@@ -661,6 +659,8 @@ nav a.is-active .nav__node {
   ); /* 마커 중심(1.4em) - 선 두께(2px)의 절반 */
   background-color: var(--color-text);
   opacity: 0;
+  transform: scaleX(var(--horizontal-line-scale));
+  transform-origin: left center;
 }
 
 /* 가로선 - 활성화 */
@@ -668,7 +668,7 @@ nav a.is-active .nav__node {
   opacity: 1;
 }
 
-.works__list--moving .works__item::after {
+.works__list.is-moving .works__item::after {
   opacity: 0;
 }
 
