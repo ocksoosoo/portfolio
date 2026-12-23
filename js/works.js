@@ -8,6 +8,7 @@ const worksNodes = document.querySelectorAll(".works__node");
 const worksIndicator = document.querySelector(".works__indicator");
 const worksTracks = document.querySelectorAll(".works__track");
 
+// initWorksAnimation: 섹션 타이틀, 프로젝트 순차 등장 애니메이션
 function initWorksAnimation() {
     // selected works 타이틀 등장
     scrollFadeIn(worksHeading);
@@ -31,11 +32,16 @@ function initWorksAnimation() {
       });
 }
 
+// getNodePositionData: 노드의 이동 및 거리 정보를 현재 노드와 목표 노드를 이용해 계산
 function getNodePositionData(currentNode, targetNode) {
     const currentRect = currentNode.getBoundingClientRect();
+    const currentTrack = currentNode.closest(".works__item")
+    .querySelector(".works__track");
+    const trackRect = currentTrack.getBoundingClientRect();
+
     const targetRect = targetNode.getBoundingClientRect();
 
-    const currentY = currentRect.y + currentRect.height / 2;
+    const currentY = trackRect.top;
     const targetY = targetRect.y + targetRect.height / 2;
 
     // 노드(indicator) 이동 거리
@@ -55,12 +61,14 @@ function moveNode(distance) {
     });
 }
 
+// reavealTracks: 세로선이 보이게 하는 함수
 function revealTracks(currentItem) {
     return gsap.fromTo(currentItem.querySelector(".works__track"),
     { scaleY: 0, transformOrigin: "top center",},
     { scaleY: 1, });
 }
 
+// animateHorizontalLine: 가로선이 보이게 하는 함수
 function animateHorizontalLine(item, fromScale, toScale) {
     return gsap.fromTo(item, {
         "--horizontal-line-scale": fromScale,
@@ -69,6 +77,16 @@ function animateHorizontalLine(item, fromScale, toScale) {
     });
 }
 
+// animateNodeSize: 노드의 크기를 부드럽게 변경하는 함수
+function animateNodeSize(node, fromWidth, toWidth) {
+    return gsap.fromTo(node, {
+        width: fromWidth,
+    }, {
+        width: toWidth,
+    });
+}
+
+// initNodeAnimation: 노드 이동을 총괄 관리하는 함수
 function initNodeAnimation(currentNode, targetNode) {
     const { distance, startY } = getNodePositionData(currentNode, targetNode);
     
@@ -85,30 +103,50 @@ function initNodeAnimation(currentNode, targetNode) {
         autoAlpha: 0,
     });
     
-    tl.set(worksIndicator, {
-        autoAlpha: 1,
-    });
-
-    // 가로선 표시
+    // 가로선 숨김(1->0)
     tl.add(animateHorizontalLine(currentItem, 1, 0));
+    
+    // 노드 크기 축소
+    tl.add(animateNodeSize(currentNode, "100%", "24px"));
 
+    // 노드 이동 직전 상태 관리
     tl.call(() => {
         worksList.classList.add("is-moving");
         currentItem.classList.remove("is-active");
         targetItem.classList.remove("is-active");
     });
-
+    
     // 세로선 표시
     tl.add(revealTracks(currentItem));
+    
+    tl.set(worksIndicator, {
+        autoAlpha: 1,
+    });
+
     // 노드 이동
     tl.add(moveNode(distance));
 
+    // 목표 노드 표시
+    tl.to(targetNode, {
+        opacity: 1,
+    });
+
+
+    // 노드 이동 후 상태 관리
     tl.call(() => {
         worksList.classList.remove("is-moving");
         currentItem.classList.remove("is-active");
         targetItem.classList.add("is-active");
     });
 
+    tl.set(worksIndicator, {
+        autoAlpha: 0,
+    });
+
+    // 노드 크기 확대
+    tl.add(animateNodeSize(targetNode, "24px", "100%"));
+
+    // 가로선 표시(0->1)
     tl.add(animateHorizontalLine(targetItem, 0, 1));
 
 }

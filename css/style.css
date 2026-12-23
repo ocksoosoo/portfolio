@@ -623,7 +623,7 @@ nav a.is-active .nav__node {
 /* 세로 선 */
 .works__track {
   position: absolute;
-  top: var(--works-node-radius);
+  top: var(--works-active-node-diameter);
   /* 현재 행 아래로 행 간격 240px과 다음 대기 원의 반지름만큼 연장 */
   bottom: calc(-1 * (var(--space-project) + var(--works-node-radius)));
   left: var(--works-active-node-radius);
@@ -633,10 +633,6 @@ nav a.is-active .nav__node {
   opacity: 0;
 }
 
-.works__item.is-active .works__track {
-  top: var(--works-active-node-radius);
-}
-
 .works__item:has(+ .works__item.is-active) .works__track {
   /* 다음 행이 활성 상태면 240px 간격에 다음 활성 원의 반지름을 더해 연장 */
   bottom: calc(-1 * (var(--space-project) + var(--works-active-node-radius)));
@@ -644,8 +640,7 @@ nav a.is-active .nav__node {
 
 /* moving: 노드가 이동 중인 상태 */
 /* 추후 인터랙션 제어용 */
-.works__list.is-moving .works__track,
-.works__list.is-moving .works__node {
+.works__list.is-moving .works__track {
   opacity: 1;
 }
 
