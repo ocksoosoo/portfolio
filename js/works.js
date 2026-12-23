@@ -24,7 +24,6 @@ function initWorksAnimation() {
                 trigger: content,
                 start: "top 60%",
                 once: true,
-                markers: true,
             }
         });
     
@@ -92,6 +91,27 @@ function animateNodeSize(node, fromWidth, toWidth) {
     });
 }
 
+// updateNodeState: 노드 상태 관리 함수
+function updateNodeState(tl, currentItem, targetItem) {
+    const time = tl.time();
+    const moving = tl.labels.moving;
+    const arrived = tl.labels.arrived;
+
+    if(time < moving) {
+        worksList.classList.remove("is-moving");
+        currentItem.classList.add("is-active");
+        targetItem.classList.remove("is-active");
+    } else if(moving <= time && time < arrived) {
+        worksList.classList.add("is-moving");
+        currentItem.classList.remove("is-active");
+        targetItem.classList.remove("is-active");
+    } else {
+        worksList.classList.remove("is-moving");
+        currentItem.classList.remove("is-active");
+        targetItem.classList.add("is-active");
+    }
+}
+
 // initNodeAnimation: 노드 이동을 총괄 관리하는 함수
 function initNodeAnimation(currentNode, targetNode) {
     const { distance, startY, mergeY } = getNodePositionData(currentNode, targetNode);
@@ -127,23 +147,20 @@ function initNodeAnimation(currentNode, targetNode) {
     tl.add(animateNodeSize(currentNode, "100%", "24px"));
 
     // 노드 이동 직전 상태 관리
-    tl.call(() => {
-        worksList.classList.add("is-moving");
-        currentItem.classList.remove("is-active");
-        targetItem.classList.remove("is-active");
-    });
+    tl.addLabel("moving");
 
     // gsap opacity inline style 제거
     tl.set(currentNode, {
         clearProps: "opacity",
     });
     
-    // 세로선 표시
-    tl.add(revealTracks(currentItem));
-    
     tl.set(worksIndicator, {
         autoAlpha: 1,
     });
+
+    // 세로선 표시
+    tl.add(revealTracks(currentItem));
+    
 
     // merge node 표시
     tl.set(worksMergeNode, {
@@ -169,11 +186,7 @@ function initNodeAnimation(currentNode, targetNode) {
     });
 
     // 노드 이동 후 상태 관리
-    tl.call(() => {
-        worksList.classList.remove("is-moving");
-        currentItem.classList.remove("is-active");
-        targetItem.classList.add("is-active");
-    });
+    tl.addLabel("arrived");
 
     // indicator 노드 숨김
     tl.set(worksIndicator, {
@@ -185,6 +198,10 @@ function initNodeAnimation(currentNode, targetNode) {
 
     // 가로선 표시(0->1)
     tl.add(animateHorizontalLine(targetItem, 0, 1));
+
+    tl.eventCallback("onUpdate", () => {
+        updateNodeState(tl, currentItem, targetItem);
+    })
 
 }
 
