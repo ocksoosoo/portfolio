@@ -75,6 +75,7 @@ function animateHorizontalLine(item, fromScale, toScale) {
         "--horizontal-line-scale": fromScale,
     }, {
         "--horizontal-line-scale": toScale,
+        immediateRender: false,
     });
 }
 
@@ -84,6 +85,7 @@ function animateNodeSize(node, fromWidth, toWidth) {
         width: fromWidth,
     }, {
         width: toWidth,
+        immediateRender: false,
     });
 }
 
@@ -107,7 +109,7 @@ function initNodeAnimation(currentNode, targetNode) {
     });
 
     // indicator 초기 세팅
-    gsap.set(worksIndicator, {
+    tl.set(worksIndicator, {
         top: startY,
         y: 0,
         autoAlpha: 0,
@@ -125,6 +127,11 @@ function initNodeAnimation(currentNode, targetNode) {
         currentItem.classList.remove("is-active");
         targetItem.classList.remove("is-active");
     });
+
+    // gsap opacity inline style 제거
+    tl.set(currentNode, {
+        clearProps: "opacity",
+    });
     
     // 세로선 표시
     tl.add(revealTracks(currentItem));
@@ -141,6 +148,10 @@ function initNodeAnimation(currentNode, targetNode) {
         opacity: 1,
     });
 
+    // 가로선 초기화
+    tl.set(targetItem, {
+        "--horizontal-line-scale": 0,
+    });
 
     // 노드 이동 후 상태 관리
     tl.call(() => {
@@ -165,4 +176,5 @@ function initNodeAnimation(currentNode, targetNode) {
 export function initWorks() {
   initWorksAnimation();
   initNodeAnimation(worksNodes[0], worksNodes[1]);
+  initNodeAnimation(worksNodes[1], worksNodes[2]);
 }
