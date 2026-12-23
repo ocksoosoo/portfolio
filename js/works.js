@@ -67,8 +67,8 @@ function moveNode(distance) {
 // reavealTracks: 세로선이 보이게 하는 함수
 function revealTracks(currentItem) {
     return gsap.fromTo(currentItem.querySelector(".works__track"),
-    { scaleY: 0, transformOrigin: "top center",},
-    { scaleY: 1, });
+    { scaleY: 0, transformOrigin: "top center", opacity: 0, },
+    { scaleY: 1, opacity: 1, });
 }
 
 // animateHorizontalLine: 가로선이 보이게 하는 함수
@@ -78,6 +78,16 @@ function animateHorizontalLine(item, fromScale, toScale) {
     }, {
         "--horizontal-line-scale": toScale,
         immediateRender: false,
+    });
+}
+
+function animateVerticalLine(track, fromScale, toScale) {
+    return gsap.fromTo(track, {
+        "--vertical-line-scale": fromScale,
+    }, {
+        "--vertical-line-scale": toScale,
+        duration: 3.8,
+        ease: "power2.out",
     });
 }
 
@@ -115,8 +125,6 @@ function updateNodeState(tl, currentItem, targetItem) {
 // initNodeAnimation: 노드 이동을 총괄 관리하는 함수
 function initNodeAnimation(currentNode, targetNode) {
     const { distance, startY, mergeY } = getNodePositionData(currentNode, targetNode);
-
-    console.log({ startY, distance, mergeY });
     
     // CSS에서 활성화 조건이 .works__item에 붙어 있으므로 .works__item을 찾아와야 한다.
     const currentItem = currentNode.closest(".works__item");
@@ -161,7 +169,6 @@ function initNodeAnimation(currentNode, targetNode) {
     // 세로선 표시
     tl.add(revealTracks(currentItem));
     
-
     // merge node 표시
     tl.set(worksMergeNode, {
 	    top: mergeY,
@@ -170,6 +177,7 @@ function initNodeAnimation(currentNode, targetNode) {
 
     // 노드 이동
     tl.add(moveNode(distance));
+    tl.add(animateVerticalLine(currentItem.querySelector(".works__track"), 0, 1), "<");
 
     // 목표 노드 표시
     tl.set(targetNode, {
