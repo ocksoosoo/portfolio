@@ -57,6 +57,7 @@ function getNodePositionData(currentNode, targetNode) {
 function moveNode(distance) {
     return gsap.to(worksIndicator, {
         y: `+=${distance}`,
+        duration: 3.8,
         ease: "none",
     });
 }
@@ -94,7 +95,16 @@ function initNodeAnimation(currentNode, targetNode) {
     const currentItem = currentNode.closest(".works__item");
     const targetItem = targetNode.closest(".works__item");
 
-    const tl = gsap.timeline();
+    const tl = gsap.timeline({
+        scrollTrigger: {
+            trigger: currentItem,
+            endTrigger: targetItem,
+            start: "top 15%",
+            end: "top center",
+            scrub: 0.6,
+            markers: true,
+        }
+    });
 
     // indicator 초기 세팅
     gsap.set(worksIndicator, {
