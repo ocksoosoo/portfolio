@@ -591,7 +591,8 @@ nav a.is-active .nav__node {
 }
 
 .works__node,
-.works__indicator {
+.works__indicator,
+.works__merge-node {
   position: absolute;
   width: var(--works-node-diameter);
   aspect-ratio: 1;
@@ -612,8 +613,17 @@ nav a.is-active .nav__node {
   opacity: 1;
 }
 
+/* 메타볼 효과를 적용할 임시 노드 */
+.works__metaball-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: url(#works-gooey);
+}
+
 /* 이동 노드 */
-.works__indicator {
+.works__indicator,
+.works__merge-node {
   top: var(--works-active-node-radius);
   left: var(--works-active-node-radius); /* markder 너비의 반 */
   z-index: 2;

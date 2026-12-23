@@ -7,6 +7,7 @@ const worksItems = document.querySelectorAll(".works__item");
 const worksNodes = document.querySelectorAll(".works__node");
 const worksIndicator = document.querySelector(".works__indicator");
 const worksTracks = document.querySelectorAll(".works__track");
+const worksMergeNode = document.querySelector(".works__merge-node");
 
 // initWorksAnimation: 섹션 타이틀, 프로젝트 순차 등장 애니메이션
 function initWorksAnimation() {
@@ -43,14 +44,16 @@ function getNodePositionData(currentNode, targetNode) {
 
     const currentY = trackRect.top;
     const targetY = targetRect.y + targetRect.height / 2;
-
+    
     // 노드(indicator) 이동 거리
     const distance = targetY - currentY;
-
+    
     const worksListRect = worksList.getBoundingClientRect();
     const startY = currentY - worksListRect.y;
+    // merge-node의 y 좌표
+    const mergeY = startY + distance;
 
-    return { distance, startY };
+    return { distance, startY, mergeY };
 }
 
 // moveNode: 이동 상태에 따라 노드(indicator)를 이동시키는 함수
@@ -58,7 +61,7 @@ function moveNode(distance) {
     return gsap.to(worksIndicator, {
         y: `+=${distance}`,
         duration: 3.8,
-        ease: "none",
+        ease: "power2.out",
     });
 }
 
@@ -91,7 +94,9 @@ function animateNodeSize(node, fromWidth, toWidth) {
 
 // initNodeAnimation: 노드 이동을 총괄 관리하는 함수
 function initNodeAnimation(currentNode, targetNode) {
-    const { distance, startY } = getNodePositionData(currentNode, targetNode);
+    const { distance, startY, mergeY } = getNodePositionData(currentNode, targetNode);
+
+    console.log({ startY, distance, mergeY });
     
     // CSS에서 활성화 조건이 .works__item에 붙어 있으므로 .works__item을 찾아와야 한다.
     const currentItem = currentNode.closest(".works__item");
@@ -140,12 +145,22 @@ function initNodeAnimation(currentNode, targetNode) {
         autoAlpha: 1,
     });
 
+    // merge node 표시
+    tl.set(worksMergeNode, {
+	    top: mergeY,
+	    autoAlpha: 1,
+    });
+
     // 노드 이동
     tl.add(moveNode(distance));
 
     // 목표 노드 표시
-    tl.to(targetNode, {
+    tl.set(targetNode, {
         opacity: 1,
+    });
+
+    tl.set([worksMergeNode, worksIndicator], {
+        autoAlpha: 0,
     });
 
     // 가로선 초기화
@@ -160,6 +175,7 @@ function initNodeAnimation(currentNode, targetNode) {
         targetItem.classList.add("is-active");
     });
 
+    // indicator 노드 숨김
     tl.set(worksIndicator, {
         autoAlpha: 0,
     });
