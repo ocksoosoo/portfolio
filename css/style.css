@@ -619,6 +619,7 @@ nav a.is-active .nav__node {
   inset: 0;
   pointer-events: none;
   filter: url(#works-gooey);
+  z-index: 2;
 }
 
 /* 이동 노드 */
@@ -638,9 +639,20 @@ nav a.is-active .nav__node {
   bottom: calc(-1 * (var(--space-project) + var(--works-node-radius)));
   left: var(--works-active-node-radius);
   width: 2px;
-  background-color: var(--color-text);
+  background-color: var(--color-inactive);
   translate: -50% 0;
   opacity: 0;
+  --vertical-line-scale: 0;
+}
+
+/* 지나간 경로 표시 */
+.works__track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-text);
+  transform: scaleY(var(--vertical-line-scale));
+  transform-origin: top center;
 }
 
 .works__item:has(+ .works__item.is-active) .works__track {
@@ -658,7 +670,7 @@ nav a.is-active .nav__node {
 .works__item::after {
   content: "";
   width: 7%;
-  height: 2px;
+  height: 3px;
   margin-top: calc(
     var(--works-active-node-radius) - 1px
   ); /* 마커 중심(1.4em) - 선 두께(2px)의 절반 */
@@ -717,6 +729,11 @@ nav a.is-active .nav__node {
 }
 
 @media (width >= 1024px) {
+  /* 새로고침 시 브라우저의 스크롤 위치 자동 보정 방지 */
+  #works {
+    overflow-anchor: none;
+  }
+
   /* 접히는 동안 링크와 썸네일을 래퍼 안으로 자름 */
   .works__item.is-folding .works__folded-wrapper,
   .works__item.is-collapsed .works__folded-wrapper {
