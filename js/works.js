@@ -239,14 +239,16 @@ function initNodeAnimation(currentNode, targetNode) {
             updateFoldState(tl, currentItem);
 
             // 현재 이동 구간에서만 공유 노드 표시 및 위치 갱신
-            const time = tl.time();
-            const isMoving = time >= tl.labels.moveStart && time < tl.labels.arrived;
-            gsap.set([worksIndicator, worksMergeNode], { autoAlpha: isMoving ? 1 : 0 });
+        const time = tl.time();
+        const showIndicator = time >= tl.labels.moving && time < tl.labels.arrived;
+        const showMergeNode = time >= tl.labels.moveStart && time < tl.labels.arrived;
 
-            if (isMoving) {
-                updateNodePosition(currentTrack, movement);
-            }
-        },
+        if (showIndicator) {
+            updateNodePosition(currentTrack, movement);
+        }
+
+        gsap.set(worksIndicator, { autoAlpha: showIndicator ? 1 : 0 });
+        gsap.set(worksMergeNode, { autoAlpha: showMergeNode ? 1 : 0 });        },
     });
 }
 

@@ -670,7 +670,7 @@ nav a.is-active .nav__node {
 .works__item::after {
   content: "";
   width: 7%;
-  height: 3px;
+  height: 2px;
   margin-top: calc(
     var(--works-active-node-radius) - 1px
   ); /* 마커 중심(1.4em) - 선 두께(2px)의 절반 */
