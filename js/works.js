@@ -60,8 +60,8 @@ function updateNodePosition(currentTrack, movement) {
 function moveNode(movement) {
     return gsap.to(movement, {
         progress: 1,
-        duration: 3.8,
-        ease: "power2.out",
+        duration: 2.8,
+        ease: "power1.inOut",
     });
 }
 
@@ -69,7 +69,7 @@ function moveNode(movement) {
 function revealTracks(currentItem) {
     return gsap.fromTo(currentItem.querySelector(".works__track"),
     { scaleY: 0, transformOrigin: "top center", opacity: 0, },
-    { scaleY: 1, opacity: 1, });
+    { scaleY: 1, opacity: 1,});
 }
 
 // animateHorizontalLine: 가로선이 보이게 하는 함수
@@ -79,17 +79,23 @@ function animateHorizontalLine(item, fromScale, toScale) {
     }, {
         "--horizontal-line-scale": toScale,
         immediateRender: false,
+        duration: 1.2,
+        ease: "none",
     });
 }
 
 
 // animateNodeSize: 노드의 크기를 부드럽게 변경하는 함수
-function animateNodeSize(node, fromWidth, toWidth) {
+function animateNodeSize(node, fromWidth, toWidth, fromTop, toTop) {
     return gsap.fromTo(node, {
         width: fromWidth,
+        top: fromTop,
     }, {
         width: toWidth,
+        top: toTop,
         immediateRender: false,
+        duration: 0.9,
+        ease: "none",
     });
 }
 
@@ -150,21 +156,27 @@ function foldWorksContents(wrapper, duration) {
 }
 
 // getScrollStart: 현재 래퍼 상단이 화면 중앙에 닿기 전 노드 이동 준비 시작점 계산
-function getScrollStart(currentItem, prepareDistance) {
-    let previousHeight = 0;
+function getScrollStart(currentItem) {
     const previousItem = currentItem.previousElementSibling;
 
-    // 02번 구간의 좌표를 측정할 때 아직 펼쳐져 있는 01번 래퍼 높이 제외
-    if (previousItem.classList.contains("works__item")) {
-        const previousWrapper = previousItem.querySelector(".works__folded-wrapper");
-        previousHeight = previousWrapper.getBoundingClientRect().height;
-    }
+    const previousHeight =
+        previousItem?.classList.contains("works__item")
+            ? previousItem.querySelector(".works__folded-wrapper")
+                .getBoundingClientRect().height
+            : 0;
 
-    // 화면 중앙보다 아래에서 가로선 축소, 노드 축소, 세로선 등장 시작
-    const centerY = window.innerHeight / 2;
-    const startY = centerY + previousHeight + prepareDistance;
+    const headerHeight =
+        document.querySelector("header").getBoundingClientRect().height;
 
-    return "top " + startY + "px";
+    return `top ${headerHeight + previousHeight}px`;
+}
+
+function getScrollDistance(currentItem, targetItem, wrapper) {
+    const currentRect = currentItem.getBoundingClientRect();
+    const targetRect = targetItem.getBoundingClientRect();
+    const wrapperHeight = wrapper.getBoundingClientRect().height;
+
+    return targetRect.top - currentRect.top - wrapperHeight;
 }
 
 // initNodeAnimation: 현재 프로젝트에서 다음 프로젝트까지 노드 이동 및 콘텐츠 접힘 관리
@@ -180,7 +192,7 @@ function initNodeAnimation(currentNode, targetNode) {
     tl.add(animateHorizontalLine(currentItem, 1, 0));
 
     // 노드 크기 축소
-    tl.add(animateNodeSize(currentNode, "100%", "24px"));
+    tl.add(animateNodeSize(currentNode, "100%", "24px", "50%", "100%",), "+=0.2");
 
     // 세로선 표시
     tl.addLabel("moving");
@@ -200,25 +212,15 @@ function initNodeAnimation(currentNode, targetNode) {
     tl.set(targetItem, { "--horizontal-line-scale": 0 });
 
     // 노드 크기 확대 및 가로선 표시(0->1)
-    tl.add(animateNodeSize(targetNode, "24px", "100%"));
+    tl.add(animateNodeSize(targetNode, "24px", "100%", "12px", "50%"));
     tl.add(animateHorizontalLine(targetItem, 0, 1));
 
-    // 래퍼가 접히면 래퍼 상단부터 다음 프로젝트 상단까지 프로젝트 간격만 남음
-    const projectGap = parseFloat(getComputedStyle(worksList).rowGap);
-    const prepareTime = tl.labels.moveStart;
-    const remainingTime = tl.duration() - prepareTime;
-
-    // 남은 재생 시간에 프로젝트 간격을 배정하고 같은 비율로 준비 거리 계산
-    const distancePerSecond = projectGap / remainingTime;
-    const prepareDistance = distancePerSecond * prepareTime;
-    const scrollDistance = prepareDistance + projectGap;
 
     // 현재 래퍼의 높이가 바뀌면서 위치가 달라진 다음 프로젝트와 이후 섹션의 기준점 갱신
     function refreshNextContents() {
         ScrollTrigger.getAll().forEach((trigger) => {
             const element = trigger.trigger;
-            if (!element || element.classList.contains("works__folded-wrapper")) return;
-
+            if (!element || element.classList.contains("works__item")) return;
             if (targetItem.contains(element) || element.closest("#lab, #contact")) {
                 trigger.refresh();
             }
@@ -226,10 +228,10 @@ function initNodeAnimation(currentNode, targetNode) {
     }
 
     ScrollTrigger.create({
-        trigger: wrapper,
+        trigger: currentItem,
         animation: tl,
-        start: () => getScrollStart(currentItem, prepareDistance),
-        end: "+=" + scrollDistance,
+        start: () => getScrollStart(currentItem),
+        end: () => `+=${getScrollDistance(currentItem, targetItem, wrapper)}`,
         scrub: true,
         invalidateOnRefresh: true,
         onLeave: refreshNextContents,
