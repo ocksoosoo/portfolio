@@ -1,35 +1,44 @@
 import { fadeInUp, scrollFadeIn } from "./common.js";
 
 const worksHeading = document.querySelector("#works .heading");
-const worksContents = document.querySelectorAll(".works__content")
+const worksContents = document.querySelectorAll(".works__content");
 const worksList = document.querySelector(".works__list");
 const worksItems = document.querySelectorAll(".works__item");
 const worksNodes = document.querySelectorAll(".works__node");
 const worksIndicator = document.querySelector(".works__indicator");
-const worksTracks = document.querySelectorAll(".works__track");
 const worksMergeNode = document.querySelector(".works__merge-node");
 
 // initWorksAnimation: 섹션 타이틀, 프로젝트 순차 등장 애니메이션
-function initWorksAnimation() {
+function initWorksAnimation(desktop) {
+    const entrances = [];
+
     // selected works 타이틀 등장
     scrollFadeIn(worksHeading);
 
     // .works__content를 순회하여 works 콘텐츠와 썸네일 이미지를 선택
-    worksContents.forEach((content) => {
+    worksContents.forEach((content, index) => {
         const info = content.querySelectorAll(":scope > :not(.works__folded-wrapper), .works__actions");
         const thum = content.querySelector(".works__image");
 
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: content,
-                start: "top 60%",
-                once: true,
-            }
-        });
-    
+        // 고정 중 상승하는 02, 03번은 render에서 실제 화면 진입 시 재생
+        let tl;
+        if (desktop && index > 0) {
+            tl = gsap.timeline({ paused: true });
+        } else {
+            tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: content,
+                    start: "top 60%",
+                    once: true,
+                }
+            });
+        }
+
         tl.add(fadeInUp(info));
         tl.add(fadeInUp(thum), "+=0.3");
-      });
+        entrances.push(tl);
+    });
+    return entrances;
 }
 
 // updateNodePosition: 접힘에 따라 달라지는 세로선 길이를 기준으로 두 노드의 위치 계산
@@ -40,6 +49,7 @@ function updateNodePosition(currentTrack, movement) {
     // works__list 상단을 기준으로 출발점과 도착점 계산
     const startY = trackRect.top - listRect.top;
     const mergeY = trackRect.bottom - listRect.top;
+    // 현재 세로선 길이에 진행률을 곱해 검은색 선 끝까지의 거리 계산
     const currentDistance = trackRect.height * movement.progress;
 
     gsap.set(worksIndicator, {
@@ -60,8 +70,8 @@ function updateNodePosition(currentTrack, movement) {
 function moveNode(movement) {
     return gsap.to(movement, {
         progress: 1,
-        duration: 3.8,
-        ease: "power2.out",
+        duration: 2.8,
+        ease: "none",
     });
 }
 
@@ -69,7 +79,7 @@ function moveNode(movement) {
 function revealTracks(currentItem) {
     return gsap.fromTo(currentItem.querySelector(".works__track"),
     { scaleY: 0, transformOrigin: "top center", opacity: 0, },
-    { scaleY: 1, opacity: 1, });
+    { scaleY: 1, opacity: 1,});
 }
 
 // animateHorizontalLine: 가로선이 보이게 하는 함수
@@ -79,17 +89,23 @@ function animateHorizontalLine(item, fromScale, toScale) {
     }, {
         "--horizontal-line-scale": toScale,
         immediateRender: false,
+        duration: 1.2,
+        ease: "none",
     });
 }
 
 
 // animateNodeSize: 노드의 크기를 부드럽게 변경하는 함수
-function animateNodeSize(node, fromWidth, toWidth) {
+function animateNodeSize(node, fromWidth, toWidth, fromTop, toTop) {
     return gsap.fromTo(node, {
         width: fromWidth,
+        top: fromTop,
     }, {
         width: toWidth,
+        top: toTop,
         immediateRender: false,
+        duration: 0.9,
+        ease: "none",
     });
 }
 
@@ -149,22 +165,17 @@ function foldWorksContents(wrapper, duration) {
     });
 }
 
-// getScrollStart: 현재 래퍼 상단이 화면 중앙에 닿기 전 노드 이동 준비 시작점 계산
-function getScrollStart(currentItem, prepareDistance) {
-    let previousHeight = 0;
-    const previousItem = currentItem.previousElementSibling;
-
-    // 02번 구간의 좌표를 측정할 때 아직 펼쳐져 있는 01번 래퍼 높이 제외
-    if (previousItem.classList.contains("works__item")) {
-        const previousWrapper = previousItem.querySelector(".works__folded-wrapper");
-        previousHeight = previousWrapper.getBoundingClientRect().height;
-    }
-
-    // 화면 중앙보다 아래에서 가로선 축소, 노드 축소, 세로선 등장 시작
-    const centerY = window.innerHeight / 2;
-    const startY = centerY + previousHeight + prepareDistance;
-
-    return "top " + startY + "px";
+function fadeFoldedContents(wrapper, duration) {
+    return gsap.fromTo(wrapper, {
+        opacity: 1,
+        scale: 1,
+    }, {
+        opacity: 0, 
+        scale: 0.97,
+        transformOrigin: "top center",
+        ease: "sine.inOut",
+        immediateRender: false,
+    });
 }
 
 // initNodeAnimation: 현재 프로젝트에서 다음 프로젝트까지 노드 이동 및 콘텐츠 접힘 관리
@@ -174,24 +185,30 @@ function initNodeAnimation(currentNode, targetNode) {
     const currentTrack = currentItem.querySelector(".works__track");
     const wrapper = currentItem.querySelector(".works__folded-wrapper");
     const movement = { progress: 0 };
-    const tl = gsap.timeline({ paused: true });
+    const tl = gsap.timeline();
 
     // 가로선 숨김(1->0)
     tl.add(animateHorizontalLine(currentItem, 1, 0));
 
     // 노드 크기 축소
-    tl.add(animateNodeSize(currentNode, "100%", "24px"));
+    tl.add(animateNodeSize(currentNode, "100%", "24px", "50%", "100%"), "+=0.2");
 
     // 세로선 표시
     tl.addLabel("moving");
     tl.add(revealTracks(currentItem));
 
-    // 래퍼 상단이 화면 중앙에 도달하면 노드 이동과 콘텐츠 접힘 시작
+    // 세로선 등장 후 노드 이동과 콘텐츠 접힘 시작
     tl.addLabel("moveStart");
     tl.addLabel("folding", "moveStart");
     const nodeMovement = moveNode(movement);
+    
+    const foldDuration = nodeMovement.duration();
+
     tl.add(nodeMovement, "moveStart");
-    tl.add(foldWorksContents(wrapper, nodeMovement.duration()), "folding");
+    tl.add(foldWorksContents(wrapper, foldDuration), "folding");
+    tl.add(fadeFoldedContents(wrapper, foldDuration * 0.25),
+        `folding+=${foldDuration * 0.5}`
+    );
 
     // 도착 시 세로선 숨김 및 다음 프로젝트의 가로선 초기화
     tl.addLabel("collapsed");
@@ -200,58 +217,112 @@ function initNodeAnimation(currentNode, targetNode) {
     tl.set(targetItem, { "--horizontal-line-scale": 0 });
 
     // 노드 크기 확대 및 가로선 표시(0->1)
-    tl.add(animateNodeSize(targetNode, "24px", "100%"));
+    tl.add(animateNodeSize(targetNode, "24px", "100%", "12px", "50%"));
     tl.add(animateHorizontalLine(targetItem, 0, 1));
 
-    // 래퍼가 접히면 래퍼 상단부터 다음 프로젝트 상단까지 프로젝트 간격만 남음
-    const projectGap = parseFloat(getComputedStyle(worksList).rowGap);
-    const prepareTime = tl.labels.moveStart;
-    const remainingTime = tl.duration() - prepareTime;
-
-    // 남은 재생 시간에 프로젝트 간격을 배정하고 같은 비율로 준비 거리 계산
-    const distancePerSecond = projectGap / remainingTime;
-    const prepareDistance = distancePerSecond * prepareTime;
-    const scrollDistance = prepareDistance + projectGap;
-
-    // 현재 래퍼의 높이가 바뀌면서 위치가 달라진 다음 프로젝트와 이후 섹션의 기준점 갱신
-    function refreshNextContents() {
-        ScrollTrigger.getAll().forEach((trigger) => {
-            const element = trigger.trigger;
-            if (!element || element.classList.contains("works__folded-wrapper")) return;
-
-            if (targetItem.contains(element) || element.closest("#lab, #contact")) {
-                trigger.refresh();
-            }
-        });
-    }
-
-    ScrollTrigger.create({
-        trigger: wrapper,
-        animation: tl,
-        start: () => getScrollStart(currentItem, prepareDistance),
-        end: "+=" + scrollDistance,
-        scrub: true,
-        invalidateOnRefresh: true,
-        onLeave: refreshNextContents,
-        onLeaveBack: refreshNextContents,
-        onUpdate() {
-            updateNodeState(tl, currentItem, targetItem);
-            updateFoldState(tl, currentItem);
-
-            // 현재 이동 구간에서만 공유 노드 표시 및 위치 갱신
-            const time = tl.time();
-            const isMoving = time >= tl.labels.moveStart && time < tl.labels.arrived;
-            gsap.set([worksIndicator, worksMergeNode], { autoAlpha: isMoving ? 1 : 0 });
-
-            if (isMoving) {
-                updateNodePosition(currentTrack, movement);
-            }
-        },
-    });
+    // 상위 타임라인에서 현재 구간의 진행률과 위치를 확인하기 위한 정보 반환
+    return { tl, currentItem, targetItem, currentTrack, wrapper, movement };
 }
 
+// initWorksPin: 두 프로젝트 전환을 하나의 고정 구간에서 재생
+function initWorksPin(entrances) {
+    const stage = document.querySelector(".works__stage");
+    const header = document.querySelector("header");
+    const scrollPerProject = 1.5; // 전환 한 번에 사용할 화면 높이의 배수
+
+    // 동일한 길이의 두 타임라인을 01 → 02 → 03 순서로 연결
+    const first = initNodeAnimation(worksNodes[0], worksNodes[1]);
+    const second = initNodeAnimation(worksNodes[1], worksNodes[2]);
+    const master = gsap.timeline({ paused: true });
+    master.add(first.tl);
+    master.add(second.tl);
+
+    // measureStage: 고정 해제 후 마지막 프로젝트만큼의 공간 확보
+    function measureStage() {
+        // 고정 중에는 이전 너비가 남아 있으므로 현재 컨테이너 너비로 측정
+        const container = stage.closest(".works__container");
+        worksList.style.width = container.getBoundingClientRect().width + "px";
+        const lastHeight = worksItems[2].getBoundingClientRect().height;
+        worksList.style.width = "";
+        container.style.setProperty("--works-stage-height", lastHeight + "px");
+    }
+
+    // render: 현재 전환의 진행률로 목록 위치와 공유 노드 갱신
+    function render() {
+        // WORKS에서 새로고침하거나 INTRO 구간을 건너뛴 경우 헤더 표시
+        if (master.progress() > 0) {
+            header.classList.add("is-visible");
+        }
+        // 첫 번째 전환의 종료 시간을 기준으로 공유 노드를 제어할 구간 선택
+        const step = master.time() < first.tl.duration() ? first : second;
+        const { tl, currentItem, targetItem, currentTrack, movement } = step;
+
+        // 빠른 스크롤로 두 구간을 건너뛴 경우에도 각 래퍼의 접힘 상태 갱신
+        updateFoldState(first.tl, first.currentItem);
+        updateFoldState(second.tl, second.currentItem);
+        worksItems.forEach(item => item.classList.remove("is-active"));
+        updateNodeState(tl, currentItem, targetItem);
+
+        // 접혀서 사라지는 높이를 제외한 정보 영역과 프로젝트 간격만 추가 이동
+        const listTop = worksList.getBoundingClientRect().top;
+        const itemTop = currentItem.getBoundingClientRect().top;
+        const wrapperTop = step.wrapper.getBoundingClientRect().top;
+        const gap = parseFloat(getComputedStyle(worksList).rowGap);
+
+        // 목록 상단부터 현재 프로젝트까지 이미 올라온 거리
+        const previousDistance = itemTop - listTop;
+
+        // 현재 프로젝트 상단부터 래퍼까지의 높이와 다음 프로젝트까지의 간격 합산
+        const infoHeight = wrapperTop - itemTop;
+        const extraDistance = infoHeight + gap;
+
+        // 이전 구간 이동량에 현재 구간의 진행률만큼 더해 목록을 위로 이동
+        const offset = previousDistance + extraDistance * movement.progress;
+        worksList.style.transform = "translateY(" + -offset + "px)";
+
+        // 노드 축소 직후 Indicator 표시, 세로선 등장 완료 후 대기 노드 표시
+        const time = tl.time();
+        const showIndicator = time >= tl.labels.moving && time < tl.labels.arrived;
+        const showMergeNode = time >= tl.labels.moveStart && time < tl.labels.arrived;
+        if (showIndicator) updateNodePosition(currentTrack, movement);
+        gsap.set(worksIndicator, { autoAlpha: showIndicator ? 1 : 0 });
+        gsap.set(worksMergeNode, { autoAlpha: showMergeNode ? 1 : 0 });
+
+        // 화면의 60% 지점에 진입한 프로젝트 정보와 썸네일 순차 등장
+        for (let i = 1; i < worksItems.length; i++) {
+            if (entrances[i].paused() && worksItems[i].getBoundingClientRect().top <= innerHeight * 0.6) {
+                entrances[i].play();
+            }
+        }
+    }
+
+    master.eventCallback("onUpdate", render);
+
+    measureStage();
+    ScrollTrigger.create({
+        trigger: stage,
+        pin: true,
+        animation: master,
+        // 01번 상단이 고정 헤더 하단에 닿는 위치에서 고정 시작
+        start: () => "top " + header.offsetHeight + "px",
+        // 화면 높이 × 전환당 배수 × 전환 횟수로 전체 스크롤 거리 계산
+        end: () => "+=" + innerHeight * scrollPerProject * 2,
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+        onRefreshInit: measureStage,
+        onRefresh: render,
+    });
+
+    // 고정 구간을 다시 생성한 뒤 문서 순서대로 위치 측정
+    ScrollTrigger.sort();
+}
+
+// initWorks: 프로젝트 등장 효과 초기화 및 데스크톱 Pin 실행
 export function initWorks() {
-  initWorksAnimation();
-  initNodeAnimation(worksNodes[0], worksNodes[1]);
-  initNodeAnimation(worksNodes[1], worksNodes[2]);
+    const desktop = window.matchMedia("(min-width: 1024px)").matches;
+    const entrances = initWorksAnimation(desktop);
+
+    if (desktop) {
+        initWorksPin(entrances);
+    }
 }
