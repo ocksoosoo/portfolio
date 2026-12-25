@@ -165,6 +165,19 @@ function foldWorksContents(wrapper, duration) {
     });
 }
 
+function fadeFoldedContents(wrapper, duration) {
+    return gsap.fromTo(wrapper, {
+        opacity: 1,
+        scale: 1,
+    }, {
+        opacity: 0, 
+        scale: 0.97,
+        transformOrigin: "top center",
+        ease: "sine.inOut",
+        immediateRender: false,
+    });
+}
+
 // initNodeAnimation: 현재 프로젝트에서 다음 프로젝트까지 노드 이동 및 콘텐츠 접힘 관리
 function initNodeAnimation(currentNode, targetNode) {
     const currentItem = currentNode.closest(".works__item");
@@ -188,8 +201,14 @@ function initNodeAnimation(currentNode, targetNode) {
     tl.addLabel("moveStart");
     tl.addLabel("folding", "moveStart");
     const nodeMovement = moveNode(movement);
+    
+    const foldDuration = nodeMovement.duration();
+
     tl.add(nodeMovement, "moveStart");
-    tl.add(foldWorksContents(wrapper, nodeMovement.duration()), "folding");
+    tl.add(foldWorksContents(wrapper, foldDuration), "folding");
+    tl.add(fadeFoldedContents(wrapper, foldDuration * 0.25),
+        `folding+=${foldDuration * 0.5}`
+    );
 
     // 도착 시 세로선 숨김 및 다음 프로젝트의 가로선 초기화
     tl.addLabel("collapsed");
