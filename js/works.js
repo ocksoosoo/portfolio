@@ -7,6 +7,72 @@ const worksItems = document.querySelectorAll(".works__item");
 const worksNodes = document.querySelectorAll(".works__node");
 const worksIndicator = document.querySelector(".works__indicator");
 const worksMergeNode = document.querySelector(".works__merge-node");
+const worksExitRoute = document.querySelector(".works__exit-route");
+const worksExitPath = document.querySelector(".works__exit-path");
+
+let exitWrapperHeight = 0;
+
+// updateExitPath: 이탈 indicator 경로 좌표 계산
+function updateExitPath() {
+    const routeRect = worksExitRoute.getBoundingClientRect();
+    const nodeRect = worksNodes[2].getBoundingClientRect();
+    const wrapper = worksItems[2].querySelector(".works__folded-wrapper");
+    const wrapperRect = wrapper.getBoundingClientRect();
+
+    // 출발점
+    const startX = nodeRect.left + nodeRect.width / 2 - routeRect.left;
+    const startY = nodeRect.top + nodeRect.height / 2 - routeRect.top;
+
+    // 접히기 전 Wrapper 하단
+    const wrapperBottom = wrapperRect.top - routeRect.top + exitWrapperHeight;
+
+    // 첫 번째 경유점
+    const turnY = wrapperBottom + 40;
+
+    // 뷰포트 가로 중앙
+    const endX = window.innerWidth / 2 - routeRect.left;
+
+    // 최종 도착점
+    const endY = turnY + 80;
+
+    worksExitPath.setAttribute(
+        "d",
+        `M ${startX} ${startY}
+         V ${turnY}
+         H ${endX}
+         V ${endY}`
+    );
+}
+
+// updateExitIndicator: indicator 이동 및 연결선 표시 함수
+function updateExitIndicator(movement) {
+    const totalLength = worksExitPath.getTotalLength();
+    const distance = totalLength * movement.progress;
+    const point = worksExitPath.getPointAtLength(distance);
+
+    // Indicator 위치 갱신
+    gsap.set(worksIndicator, {
+        left: point.x,
+        top: point.y,
+        autoRound: false,
+    });
+
+    // 이동한 거리만큼 경로 표시
+    gsap.set(worksExitPath, {
+        opacity: 1,
+        strokeDasharray: totalLength,
+        strokeDashoffset: totalLength - distance,
+    });
+}
+
+// moveExitIndicator: 이동 애니메이션 함수
+function moveExitIndicator(movement) {
+    return gsap.to(movement, {
+        progress: 1,
+        duration: 4.5,
+        ease: "none",
+    });
+}
 
 // initWorksAnimation: 섹션 타이틀, 프로젝트 순차 등장 애니메이션
 function initWorksAnimation(desktop) {
@@ -173,6 +239,7 @@ function fadeFoldedContents(wrapper, duration) {
         opacity: 0, 
         scale: 0.97,
         transformOrigin: "top center",
+        // duration: duration,
         ease: "sine.inOut",
         immediateRender: false,
     });
@@ -228,6 +295,7 @@ function initNodeAnimation(currentNode, targetNode) {
 function initWorksExit(currentNode) {
     const currentItem = currentNode.closest(".works__item");
     const wrapper = currentItem.querySelector(".works__folded-wrapper");
+    const movement = { progress: 0 };
     const tl = gsap.timeline();
     const foldDuration = 2.8;
 
@@ -237,14 +305,21 @@ function initWorksExit(currentNode) {
     tl.add(animateHorizontalLine(currentItem, 1, 0), "hold+=1");
     // 노드 축소 및 하단 이동
     tl.add(animateNodeSize(currentNode, "100%", "24px", "50%", "100%"));
-    // 콘텐츠 접힘
-    tl.addLabel("folding");
+    // Indicator 이동 및 콘텐츠 접힘
+    tl.addLabel("moving");
+    tl.addLabel("folding", "moving");
+
+    tl.add(moveExitIndicator(movement), "moving");
     tl.add(foldWorksContents(wrapper, foldDuration), "folding");
-    tl.add(fadeFoldedContents(wrapper, foldDuration * 0.25), `folding+=${foldDuration * 0.5}`);
+    tl.add(
+        fadeFoldedContents(wrapper, foldDuration * 0.25),
+        `folding+=${foldDuration * 0.5}`
+    );
 
-    tl.addLabel("collapsed");
+    tl.addLabel("collapsed", `folding+=${foldDuration}`);
+    tl.addLabel("arrived");
 
-    return { tl, currentItem, wrapper };
+    return { tl, currentItem, currentNode, wrapper, movement };
 }
 
 // initWorksPin: 두 프로젝트 전환을 하나의 고정 구간에서 재생
@@ -269,6 +344,12 @@ function initWorksPin(entrances) {
         const container = stage.closest(".works__container");
         worksList.style.width = container.getBoundingClientRect().width + "px";
         const lastHeight = worksItems[2].getBoundingClientRect().height;
+        const wrapper = third.wrapper;
+
+        if (!third.currentItem.classList.contains("is-folding") &&
+            !third.currentItem.classList.contains("is-collapsed")) {
+            exitWrapperHeight = wrapper.offsetHeight;
+        }
         worksList.style.width = "";
         container.style.setProperty("--works-stage-height", lastHeight + "px");
     }
@@ -283,7 +364,7 @@ function initWorksPin(entrances) {
         updateFoldState(third.tl, third.currentItem);
 
         // works -> lab 전환 구간
-        if(master.time() >= master.labels.exitStart) {
+        if (master.time() >= master.labels.exitStart) {
             updateFoldState(first.tl, first.currentItem);
             updateFoldState(second.tl, second.currentItem);
 
@@ -292,16 +373,33 @@ function initWorksPin(entrances) {
             worksItems.forEach(item => item.classList.remove("is-active"));
             third.currentItem.classList.add("is-active");
 
-            // 03번 프로젝트의 상단 위치 유지
+            // 03번 프로젝트 상단 위치 유지
             const listTop = worksList.getBoundingClientRect().top;
             const itemTop = third.currentItem.getBoundingClientRect().top;
             const offset = itemTop - listTop;
 
             worksList.style.transform = `translateY(${-offset}px)`;
 
-            // 기존 공유 노드 숨김
-            gsap.set(worksIndicator, { autoAlpha: 0 });
+            // Indicator 이동 구간 판별
+            const isMoving = third.tl.time() >= third.tl.labels.moving;
+
+            gsap.set(third.currentNode, {
+                autoAlpha: isMoving ? 0 : 1,
+            });
+
+            gsap.set(worksIndicator, {
+                autoAlpha: isMoving ? 1 : 0,
+            });
+
             gsap.set(worksMergeNode, { autoAlpha: 0 });
+
+            // 이동 경로 및 Indicator 위치 갱신
+            if (isMoving) {
+                updateExitPath();
+                updateExitIndicator(third.movement);
+            } else {
+                gsap.set(worksExitPath, { opacity: 0 });
+            }
 
             if (entrances[2].paused()) {
                 entrances[2].play();
@@ -309,6 +407,12 @@ function initWorksPin(entrances) {
 
             return;
         }
+
+        gsap.set(worksExitPath, { opacity : 0});
+        gsap.set(worksIndicator, { clearProps: "left"});
+        gsap.set(third.currentNode, {
+            clearProps: "opacity, visibility",
+        });
 
         // 첫 번째 전환의 종료 시간을 기준으로 공유 노드를 제어할 구간 선택
         const step = master.time() < first.tl.duration() ? first : second;

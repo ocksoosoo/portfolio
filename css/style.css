@@ -689,6 +689,23 @@ nav a.is-active .nav__node {
   opacity: 0;
 }
 
+/* indicator 이탈 경로 */
+.works__exit-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.works__exit-path {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2px;
+  opacity: 0;
+}
+
 .works__heading {
   display: flex;
   flex-direction: column;
