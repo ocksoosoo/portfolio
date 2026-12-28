@@ -224,6 +224,29 @@ function initNodeAnimation(currentNode, targetNode) {
     return { tl, currentItem, targetItem, currentTrack, wrapper, movement };
 }
 
+// initWorksExit: 03번 프로젝트 활성화 완료 이후부터 LAB 진입까지의 전환 Timeline을 생성
+function initWorksExit(currentNode) {
+    const currentItem = currentNode.closest(".works__item");
+    const wrapper = currentItem.querySelector(".works__folded-wrapper");
+    const tl = gsap.timeline();
+    const foldDuration = 2.8;
+
+    // 03번 프로젝트 감상 구간
+    tl.addLabel("hold", 0);
+    // 가로선 축소
+    tl.add(animateHorizontalLine(currentItem, 1, 0), "hold+=1");
+    // 노드 축소 및 하단 이동
+    tl.add(animateNodeSize(currentNode, "100%", "24px", "50%", "100%"));
+    // 콘텐츠 접힘
+    tl.addLabel("folding");
+    tl.add(foldWorksContents(wrapper, foldDuration), "folding");
+    tl.add(fadeFoldedContents(wrapper, foldDuration * 0.25), `folding+=${foldDuration * 0.5}`);
+
+    tl.addLabel("collapsed");
+
+    return { tl, currentItem, wrapper };
+}
+
 // initWorksPin: 두 프로젝트 전환을 하나의 고정 구간에서 재생
 function initWorksPin(entrances) {
     const stage = document.querySelector(".works__stage");
@@ -233,9 +256,12 @@ function initWorksPin(entrances) {
     // 동일한 길이의 두 타임라인을 01 → 02 → 03 순서로 연결
     const first = initNodeAnimation(worksNodes[0], worksNodes[1]);
     const second = initNodeAnimation(worksNodes[1], worksNodes[2]);
+    const third = initWorksExit(worksNodes[2]);
     const master = gsap.timeline({ paused: true });
     master.add(first.tl);
     master.add(second.tl);
+    master.addLabel("exitStart");
+    master.add(third.tl);
 
     // measureStage: 고정 해제 후 마지막 프로젝트만큼의 공간 확보
     function measureStage() {
@@ -253,6 +279,37 @@ function initWorksPin(entrances) {
         if (master.progress() > 0) {
             header.classList.add("is-visible");
         }
+
+        updateFoldState(third.tl, third.currentItem);
+
+        // works -> lab 전환 구간
+        if(master.time() >= master.labels.exitStart) {
+            updateFoldState(first.tl, first.currentItem);
+            updateFoldState(second.tl, second.currentItem);
+
+            worksList.classList.remove("is-moving");
+
+            worksItems.forEach(item => item.classList.remove("is-active"));
+            third.currentItem.classList.add("is-active");
+
+            // 03번 프로젝트의 상단 위치 유지
+            const listTop = worksList.getBoundingClientRect().top;
+            const itemTop = third.currentItem.getBoundingClientRect().top;
+            const offset = itemTop - listTop;
+
+            worksList.style.transform = `translateY(${-offset}px)`;
+
+            // 기존 공유 노드 숨김
+            gsap.set(worksIndicator, { autoAlpha: 0 });
+            gsap.set(worksMergeNode, { autoAlpha: 0 });
+
+            if (entrances[2].paused()) {
+                entrances[2].play();
+            }
+
+            return;
+        }
+
         // 첫 번째 전환의 종료 시간을 기준으로 공유 노드를 제어할 구간 선택
         const step = master.time() < first.tl.duration() ? first : second;
         const { tl, currentItem, targetItem, currentTrack, movement } = step;
@@ -306,7 +363,7 @@ function initWorksPin(entrances) {
         // 01번 상단이 고정 헤더 하단에 닿는 위치에서 고정 시작
         start: () => "top " + header.offsetHeight + "px",
         // 화면 높이 × 전환당 배수 × 전환 횟수로 전체 스크롤 거리 계산
-        end: () => "+=" + innerHeight * scrollPerProject * 2,
+        end: () => "+=" + innerHeight * scrollPerProject * (master.duration() / first.tl.duration()),
         scrub: 0.6,
         invalidateOnRefresh: true,
         onRefreshInit: measureStage,
