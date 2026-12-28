@@ -11,6 +11,7 @@ const worksExitRoute = document.querySelector(".works__exit-route");
 const worksExitPath = document.querySelector(".works__exit-path");
 
 let exitWrapperHeight = 0;
+let exitStageHeight = 0;
 
 // updateExitPath: 이탈 indicator 경로 좌표 계산
 function updateExitPath() {
@@ -42,22 +43,26 @@ function updateExitPath() {
          H ${endX}
          V ${endY}`
     );
+
+    return {
+        firstLength: turnY - startY,
+        horizontalLength: Math.abs(endX - startX),
+        lastLength: endY - turnY,
+        turnY,
+    };
 }
 
 // updateExitIndicator: indicator 이동 및 연결선 표시 함수
-function updateExitIndicator(movement) {
+function updateExitIndicator(distance) {
     const totalLength = worksExitPath.getTotalLength();
-    const distance = totalLength * movement.progress;
     const point = worksExitPath.getPointAtLength(distance);
 
-    // Indicator 위치 갱신
     gsap.set(worksIndicator, {
         left: point.x,
         top: point.y,
         autoRound: false,
     });
 
-    // 이동한 거리만큼 경로 표시
     gsap.set(worksExitPath, {
         opacity: 1,
         strokeDasharray: totalLength,
@@ -69,7 +74,7 @@ function updateExitIndicator(movement) {
 function moveExitIndicator(movement) {
     return gsap.to(movement, {
         progress: 1,
-        duration: 4.5,
+        duration: 2.8,
         ease: "none",
     });
 }
@@ -338,6 +343,9 @@ function initWorksPin(entrances) {
     master.addLabel("exitStart");
     master.add(third.tl);
 
+    let pinTrigger;
+    let horizontalScrollDistance = 0;
+
     // measureStage: 고정 해제 후 마지막 프로젝트만큼의 공간 확보
     function measureStage() {
         // 고정 중에는 이전 너비가 남아 있으므로 현재 컨테이너 너비로 측정
@@ -349,6 +357,7 @@ function initWorksPin(entrances) {
         if (!third.currentItem.classList.contains("is-folding") &&
             !third.currentItem.classList.contains("is-collapsed")) {
             exitWrapperHeight = wrapper.offsetHeight;
+            exitStageHeight = lastHeight;
         }
         worksList.style.width = "";
         container.style.setProperty("--works-stage-height", lastHeight + "px");
@@ -395,14 +404,39 @@ function initWorksPin(entrances) {
 
             // 이동 경로 및 Indicator 위치 갱신
             if (isMoving) {
-                updateExitPath();
-                updateExitIndicator(third.movement);
+                const route = updateExitPath();
+
+                // 첫 번째 수직 이동
+                let distance = route.firstLength * third.movement.progress;
+
+                // Pin 해제 이후 이동
+                if (pinTrigger && pinTrigger.scroll() >= pinTrigger.end) {
+                    const scrolled = pinTrigger.scroll() - pinTrigger.end;
+
+                    const horizontalProgress = gsap.utils.clamp(
+                        0,
+                        1,
+                        scrolled / horizontalScrollDistance
+                    );
+
+                    const lastDistance = gsap.utils.clamp(
+                        0,
+                        route.lastLength,
+                        scrolled - horizontalScrollDistance
+                    );
+
+                    distance = route.firstLength
+                        + route.horizontalLength * horizontalProgress
+                        + lastDistance;
+                }
+
+                updateExitIndicator(distance);
             } else {
                 gsap.set(worksExitPath, { opacity: 0 });
             }
 
             if (entrances[2].paused()) {
-                entrances[2].play();
+               entrances[2].play();
             }
 
             return;
@@ -460,7 +494,7 @@ function initWorksPin(entrances) {
     master.eventCallback("onUpdate", render);
 
     measureStage();
-    ScrollTrigger.create({
+    pinTrigger = ScrollTrigger.create({
         trigger: stage,
         pin: true,
         animation: master,
@@ -468,10 +502,29 @@ function initWorksPin(entrances) {
         start: () => "top " + header.offsetHeight + "px",
         // 화면 높이 × 전환당 배수 × 전환 횟수로 전체 스크롤 거리 계산
         end: () => "+=" + innerHeight * scrollPerProject * (master.duration() / first.tl.duration()),
-        scrub: 0.6,
+        scrub: true,
         invalidateOnRefresh: true,
         onRefreshInit: measureStage,
-        onRefresh: render,
+        onRefresh: () => {
+            render();
+
+            horizontalScrollDistance = Math.max(
+                1,
+                header.offsetHeight
+                    + exitStageHeight
+                    + 40
+                    - window.innerHeight / 2
+            );
+    },
+})
+
+    ScrollTrigger.create({
+        start: () => pinTrigger.end,
+        end: () => pinTrigger.end
+            + horizontalScrollDistance
+            + 80,
+        onUpdate: render,
+        onRefresh: render,            
     });
 
     // 고정 구간을 다시 생성한 뒤 문서 순서대로 위치 측정
