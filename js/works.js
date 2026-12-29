@@ -9,6 +9,7 @@ const worksIndicator = document.querySelector(".works__indicator");
 const worksMergeNode = document.querySelector(".works__merge-node");
 const worksExitRoute = document.querySelector(".works__exit-route");
 const worksExitPath = document.querySelector(".works__exit-path");
+const worksExitPathInactive = document.querySelector(".works__exit-path--inactive");
 
 let exitWrapperHeight = 0;
 let exitStageHeight = 0;
@@ -42,6 +43,11 @@ function updateExitPath() {
          V ${turnY}
          H ${endX}
          V ${endY}`
+    );
+
+    worksExitPathInactive.setAttribute(
+        "d",
+        `M ${startX} ${startY} V ${turnY}`
     );
 
     return {
@@ -242,7 +248,7 @@ function fadeFoldedContents(wrapper, duration) {
         scale: 1,
     }, {
         opacity: 0, 
-        scale: 0.97,
+        scale: 0.96,
         transformOrigin: "top center",
         // duration: duration,
         ease: "sine.inOut",
@@ -392,6 +398,10 @@ function initWorksPin(entrances) {
             // Indicator 이동 구간 판별
             const isMoving = third.tl.time() >= third.tl.labels.moving;
 
+            gsap.set(worksExitPathInactive, {
+                opacity: isMoving ? 1 : 0,
+            });
+
             gsap.set(third.currentNode, {
                 autoAlpha: isMoving ? 0 : 1,
             });
@@ -432,7 +442,7 @@ function initWorksPin(entrances) {
 
                 updateExitIndicator(distance);
             } else {
-                gsap.set(worksExitPath, { opacity: 0 });
+                gsap.set([worksExitPath, worksExitPathInactive], { opacity: 0 });
             }
 
             if (entrances[2].paused()) {

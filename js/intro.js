@@ -198,7 +198,6 @@ function initIntroTransition() {
         pin: true,
         start: "top -200px",
         end: "+=3000",
-        markers: true,
 
         // 스크롤 진행률에 따른 타임라인 및 헤더 상태 갱신
         onUpdate({ progress }) {

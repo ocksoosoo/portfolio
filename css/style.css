@@ -706,6 +706,13 @@ nav a.is-active .nav__node {
   opacity: 0;
 }
 
+.works__exit-path--inactive {
+  fill: none;
+  stroke: var(--color-inactive);
+  stroke-width: 2px;
+  opacity: 0;
+}
+
 .works__heading {
   display: flex;
   flex-direction: column;
