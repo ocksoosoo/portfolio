@@ -909,11 +909,12 @@ nav a.is-active .nav__node {
 }
 
 .lab__color-fill {
+    --ink-radius: 0%;
     height: calc(100% + 48px);
-    background: linear-gradient(
-        to bottom,
-        var(--color-ternary) calc(100% - 48px),
-        transparent
+    background: radial-gradient(
+      circle farthest-corner at 50% 0%,
+      var(--color-ternary) max(0%, calc(var(--ink-radius) - 6%)),
+      transparent var(--ink-radius)
     );
 }
 

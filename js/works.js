@@ -553,15 +553,16 @@ function initWorksPin(entrances) {
     const labFill = lab.querySelector(".lab__color-fill");
     lab.classList.add("is-color-transition");
     gsap.fromTo(labFill, {
-        yPercent: -100,
+        "--ink-radius": "0%",
     }, {
-        yPercent: 0,
-        ease: "none",
+        "--ink-radius": "106%",
+        duration: 1,
+        ease: "power2.inOut",
         scrollTrigger: {
             trigger: lab,
             start: () => exitTrigger.end,
-            end: "+=120",
-            scrub: true,
+            end: exitTrigger.end,
+            toggleActions: "play none none reverse",
         },
     });
     // pin이 추가한 스크롤 공간까지 포함해 후속 섹션의 트리거 위치 계산
@@ -589,13 +590,10 @@ function initWorksPin(entrances) {
 
 // initWorks: 데스크톱 고정 전환 및 기본 프로젝트 등장 초기화
 export function initWorks() {
-    const media = gsap.matchMedia();
+    const desktop = window.matchMedia("(min-width: 1024px)").matches;
+    const entrances = initWorksAnimation(desktop);
 
-    media.add("(min-width: 1024px)", () => {
-        return initWorksPin(initWorksAnimation(true));
-    });
-
-    media.add("(width < 1024px)", () => {
-        initWorksAnimation(false);
-    });
+    if (desktop) {
+        initWorksPin(entrances);
+    }
 }
