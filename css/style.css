@@ -884,6 +884,37 @@ nav a.is-active .nav__node {
     padding: var(--space-3xl) 0;
     margin-bottom: var(--space-section);
     color: var(--color-text);
+    background-color: var(--color-ternary);
+}
+
+/* LAB 상단에서 아래로 번지는 라임색 레이어 */
+.lab__color-mask {
+    display: none;
+}
+
+#lab.is-color-transition {
+    position: relative;
+    isolation: isolate;
+    overflow-anchor: none;
+    background-color: var(--color-background);
+}
+
+.is-color-transition .lab__color-mask {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.lab__color-fill {
+    height: calc(100% + 48px);
+    background: linear-gradient(
+        to bottom,
+        var(--color-ternary) calc(100% - 48px),
+        transparent
+    );
 }
 
 #lab > .container {
@@ -976,17 +1007,7 @@ nav a.is-active .nav__node {
 }
 
 /* lab__entry icon animation */
-.door-panel {
-    transform-box: fill-box;
-    transform-origin: left center;
-    transition: transform 0.25s ease;
-}
-
 @media (width >= 1024px) and (hover: hover) {
-  .lab__entry:hover .door-panel {
-      transform: skewY(12deg) scaleX(0.5);
-  }
-
   .lab__item {
     background-image: linear-gradient(var(--color-primary), var(--color-primary));
     background-repeat: no-repeat;
