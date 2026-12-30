@@ -918,27 +918,28 @@ nav a.is-active .nav__node {
     );
 }
 
-#lab > .container {
-    width: 100%;
-    max-width: none;
-}
-
 .lab__header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: var(--space-3xs);
-    margin: 0 var(--container-margin);
 }
 
 .lab__entry {
     flex-shrink: 0;
 }
 
+.lab__showcase {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-3xl);
+}
+
 .lab__list {
     counter-reset: lab;
     /* 첫 항목의 기존 위치를 유지하기 위한 투명 테두리 */
     border-top: 4px solid transparent;
+    flex: 1.5;
 }
 
 .lab__item {
@@ -951,9 +952,7 @@ nav a.is-active .nav__node {
 .lab__item-link {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3xl);
-    padding: 0 calc(var(--space-2xl) + var(--container-margin));
+    gap: var(--space-xl);
 }
 
 /* lab 순번 */
@@ -965,69 +964,64 @@ nav a.is-active .nav__node {
     font-weight: var(--font-weight-bold);
 }
 
-.lab__item-link > span {
-    font-family: var(--font-en);
-    letter-spacing: var(--letter-spacing-en);
-}
-
 .lab__name {
-    width: 880px;
     font-size: clamp(var(--font-size-body), 2.5vw, var(--font-size-title));
     font-weight: var(--font-weight-bold);
+    font-family: var(--font-en);
+    letter-spacing: var(--letter-spacing-en);
     line-height: var(--line-height-subtitle);
     word-break: keep-all;
-    text-align: right;
+    text-align: left;
+    text-overflow: ellipsis;
 }
 
-.lab__skill {
-    background-color: var(--color-text);
-    border-radius: 999px;
-    padding: var(--space-compact);
-    color: var(--color-text-reverse);
-    font-size: clamp(16px, 1.67vw, var(--font-size-emphasis));
-    font-weight: var(--font-weight-semibold);
-    white-space: nowrap;
+.lab__name::after {
+    content: "";
+    display: inline-block;
+    margin-left: var(--space-compact);
+    width: 24px;
+    height: 24px;
+    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3e%3cpath d='M18 6L6 18M18 16V6H8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' stroke='%23141414'/%3e%3c/svg%3e") no-repeat;
 }
 
 .lab__preview {
-    position: absolute;
-    top: 0;
-    /* 섹션 여백 96px + 컨테이너 여백 64px + 순번 너비 96px + 프리뷰 간격 24px = 280px */
-    left: calc(var(--space-2xl) + var(--container-margin) + 96px + 24px);
-    background-color: var(--color-inactive);
-    width: 320px;
-    aspect-ratio: 8 / 5;
-    z-index: 1;
-    opacity: 0;
-    transition: opacity 0.2s;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
-.lab__preview > img {
+.lab__preview-image {
+  aspect-ratio: 8 / 5;
+  background-color: var(--color-inactive);
+  margin-bottom: var(--space-compact);
+}
+
+.lab__preview-image > img {
   aspect-ratio: 8 / 5;
   pointer-events: none;
 }
 
+.lab__preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-compact);
+  color: #808080;
+  text-align: right;
+}
+
+
 /* lab__entry icon animation */
+.door-panel {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transition: transform 0.25s ease;
+}
+
 @media (width >= 1024px) and (hover: hover) {
-  .lab__item {
-    background-image: linear-gradient(var(--color-primary), var(--color-primary));
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 100% 0;
-    transition: background-size 0.25s ease;
-  }
-
-  .lab__item:hover {
-    background-size: 100% 100%;
-  }
-
-  .lab__preview {
-    pointer-events: none;
-  }
-
-  .lab__item:hover .lab__preview {
-    opacity: 1;
-  }
+    .lab__entry:hover .door-panel {
+        transform: skewY(12deg) scaleX(0.5);
+    }
 }
 
 /* contact(footer) */
