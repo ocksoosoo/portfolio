@@ -1008,7 +1008,17 @@ nav a.is-active .nav__node {
 }
 
 /* lab__entry icon animation */
+.door-panel {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+
 @media (width >= 1024px) and (hover: hover) {
+  .lab__entry:hover .door-panel {
+    transform: skewY(12deg) scaleX(0.5);
+  }
+
   .lab__item {
     background-image: linear-gradient(var(--color-primary), var(--color-primary));
     background-repeat: no-repeat;
