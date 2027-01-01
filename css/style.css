@@ -948,7 +948,7 @@ nav a.is-active .nav__node {
     display: flex;
     align-items: center;
     gap: var(--space-xl);
-    padding: var(--space-compact) var(--space-3xs);
+    padding: var(--space-compact) var(--space-2xs);
     border-bottom: 3.5px solid var(--color-text);
     transition: background-color 0.2s ease;
 }
@@ -990,7 +990,6 @@ nav a.is-active .nav__node {
 
 .lab__item-select::before {
     content: counter(lab, decimal-leading-zero);
-    width: 96px;
     flex-shrink: 0;
     font-size: var(--font-size-display);
     font-weight: var(--font-weight-bold);
