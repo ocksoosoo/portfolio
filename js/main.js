@@ -4,6 +4,7 @@ import { initHero } from './hero.js';
 import { initIntro } from './intro.js';
 import { initProfile } from './profile.js';
 import { initWorks } from './works.js';
+import { initLab } from './lab.js';
 import { initContact } from './contact.js';
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, Draggable, SplitText );
@@ -13,6 +14,7 @@ function init() {
     initHeader();
     initIntro();
     initProfile();
+    initLab();
     initWorks();
     initContact();
 }
