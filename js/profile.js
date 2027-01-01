@@ -1,4 +1,4 @@
-import { fadeInUp, scrollFadeIn } from "./common.js";
+import { scrollFadeIn } from "./common.js";
 
 // DOM
 const profileHeading = document.querySelector("#profile .heading");
