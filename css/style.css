@@ -945,35 +945,50 @@ nav a.is-active .nav__node {
 .lab__item {
     counter-increment: lab;
     position: relative;
-    padding: var(--space-compact) 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    padding: var(--space-compact) var(--space-3xs);
     border-bottom: 3.5px solid var(--color-text);
     transition: background-color 0.2s ease;
 }
 
-.lab__item-link {
-  padding: 0 var(--space-3xs);
-  display: flex;
-  align-items: center;
-  gap: var(--space-xl);
+.lab__item-select {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: default;
 }
 
-.lab__item-link::after {
-    content: "";
-    margin-left: auto;
-    width: 24px;
-    height: 24px;
+.lab__item-link {
+    display: flex;
+    align-items: center;
     flex-shrink: 0;
-    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3e%3cpath d='M18 6L6 18M18 16V6H8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' stroke='%23141414'/%3e%3c/svg%3e") no-repeat;
+    cursor: pointer;
+}
+
+/* 선택 버튼에 표시된 제목은 링크에서 반복 노출하지 않음 */
+.lab__item-link > .lab__name {
+    display: none;
+}
+
+.lab__item-link > svg {
+    display: block;
     transition: transform 0.2s;
 }
 
 /* lab 순번 */
-.lab__item-link::before, .lab__name {
+.lab__item-select::before, .lab__name {
   opacity: 0.5;
   transition: opacity 0.2s ease;
 }
 
-.lab__item-link::before {
+.lab__item-select::before {
     content: counter(lab, decimal-leading-zero);
     width: 96px;
     flex-shrink: 0;
@@ -994,11 +1009,6 @@ nav a.is-active .nav__node {
 }
 
 
-.lab__name:hover::after {
-    transform: scale(1.05) translate(2px, -2px);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
 
 .lab__preview {
   min-height: 400px;
@@ -1031,9 +1041,8 @@ nav a.is-active .nav__node {
     background-color: var(--color-primary);
 }
 
-.lab__item.is-active .lab__item-link::before,
-.lab__item.is-active .lab__name,
-.lab__item.is-active .lab__item-link::after {
+.lab__item.is-active .lab__item-select::before,
+.lab__item.is-active .lab__name {
     opacity: 1;
 }
 
@@ -1047,6 +1056,15 @@ nav a.is-active .nav__node {
 @media (width >= 1024px) and (hover: hover) {
     .lab__entry:hover .door-panel {
         transform: skewY(12deg) scaleX(0.5);
+    }
+
+    .lab__item:hover .lab__name,
+    .lab__item:hover .lab__item-select::before {
+      opacity: 1;
+    }
+
+    .lab__item-link:hover > svg {
+      transform: scale(1.05) translate(2px, -2px);
     }
 }
 
@@ -1368,6 +1386,10 @@ nav a.is-active .nav__node {
     margin: 0 var(--container--margin-tablet);
   }
 
+  .lab__showcase {
+    flex-direction: column;
+  }
+
   .lab__list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1376,21 +1398,21 @@ nav a.is-active .nav__node {
   }
 
   .lab__item {
-    padding: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2xs);
+    padding: var(--space-compact);
     border: 0;
   }
 
-  .lab__item-link {
+  .lab__item-select {
     flex-direction: column;
     align-items: flex-start;
-    justify-content: flex-start;
     gap: var(--space-2xs);
-    height: 100%;
-    padding: var(--space-compact);
   }
 
-  .lab__item-link::before {
-    order: -2;
+  .lab__item-link {
+    align-self: flex-end;
   }
 
   .lab__preview {
@@ -1666,8 +1688,12 @@ nav a.is-active .nav__node {
     gap: var(--space-3xs);
   }
 
-  .lab__item-link {
+  .lab__item,
+  .lab__item-select {
     gap: var(--space-3xs);
+  }
+
+  .lab__item {
     padding: var(--space-3xs);
   }
 
