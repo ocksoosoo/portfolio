@@ -1,4 +1,5 @@
 import { fadeInUp, scrollFadeIn } from "./common.js";
+import { playLabEntrance } from "./lab.js";
 
 const worksHeading = document.querySelector("#works .heading");
 const worksContents = document.querySelectorAll(".works__content");
@@ -558,6 +559,7 @@ function initWorksPin(entrances) {
         "--ink-radius": "106%",
         duration: 1,
         ease: "power2.inOut",
+        onComplete: playLabEntrance,
         scrollTrigger: {
             trigger: lab,
             start: () => exitTrigger.end,
