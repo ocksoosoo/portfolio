@@ -27,6 +27,13 @@ function setActiveItem(index) {
     activeIndex = index;
 }
 
+// initLabClick: 클릭 이벤트 등록
+function initLabClick() {
+    labSelectItems.forEach((item, index) => {
+        item.addEventListener("click", () => setActiveItem(index));
+    });
+}
+
 // 등장 모션 등록
 function appearLabContents() {
     labTl.add(fadeInUp(labHeader));
@@ -40,4 +47,5 @@ export function playLabEntrance() {
 export function initLab() {
     appearLabContents();
     setActiveItem(activeIndex);
+    initLabClick();
 }
